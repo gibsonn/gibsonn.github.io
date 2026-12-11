@@ -1,0 +1,576 @@
+%PDF-1.1
+%«Ïè¢
+4 0 obj
+<< /Length 5 0 R >>
+stream
+q
+endstream
+endobj
+5 0 obj
+2
+endobj
+6 0 obj
+<< /Type /Font /Name /R6 /Subtype /Type1 /BaseFont /Courier >>
+endobj
+7 0 obj
+<< /Length 8 0 R >>
+stream
+BT
+/R6 7 Tf
+0 1 -1 0 32 36 Tm
+(% An edited MATLAB reference card) Tj
+0 1 -1 0 47.4 36 Tm
+(>> help) Tj
+0 1 -1 0 62.8 36 Tm
+(HELP topics:) Tj
+0 1 -1 0 78.2 36 Tm
+(matlab/general       -  General purpose commands.) Tj
+0 1 -1 0 85.9 36 Tm
+(matlab/ops           -  Operators and special characters.) Tj
+0 1 -1 0 93.6 36 Tm
+(matlab/lang          -  Programming language constructs.) Tj
+0 1 -1 0 101.3 36 Tm
+(matlab/elmat         -  Elementary matrices and matrix manipulation.) Tj
+0 1 -1 0 109 36 Tm
+(matlab/elfun         -  Elementary math functions.) Tj
+0 1 -1 0 116.7 36 Tm
+(matlab/specfun       -  Specialized math functions.) Tj
+0 1 -1 0 124.4 36 Tm
+(matlab/matfun        -  Matrix functions - numerical linear algebra.) Tj
+0 1 -1 0 132.1 36 Tm
+(matlab/datafun       -  Data analysis and Fourier transforms.) Tj
+0 1 -1 0 139.8 36 Tm
+(matlab/polyfun       -  Interpolation and polynomials.) Tj
+0 1 -1 0 147.5 36 Tm
+(matlab/funfun        -  Function functions and ODE solvers.) Tj
+0 1 -1 0 155.2 36 Tm
+(matlab/sparfun       -  Sparse matrices.) Tj
+0 1 -1 0 162.9 36 Tm
+(matlab/graph2d       -  Two dimensional graphs.) Tj
+0 1 -1 0 170.6 36 Tm
+(matlab/graph3d       -  Three dimensional graphs.) Tj
+0 1 -1 0 178.3 36 Tm
+(matlab/specgraph     -  Specialized graphs.) Tj
+0 1 -1 0 186 36 Tm
+(matlab/graphics      -  Handle Graphics.) Tj
+0 1 -1 0 193.7 36 Tm
+(matlab/uitools       -  Graphical user interface tools.) Tj
+0 1 -1 0 201.4 36 Tm
+(matlab/strfun        -  Character strings.) Tj
+0 1 -1 0 209.1 36 Tm
+(matlab/iofun         -  File input/output.) Tj
+0 1 -1 0 216.8 36 Tm
+(matlab/timefun       -  Time and dates.) Tj
+0 1 -1 0 224.5 36 Tm
+(matlab/datatypes     -  Data types and structures.) Tj
+0 1 -1 0 232.2 36 Tm
+(matlab/demos         -  Examples and demonstrations.) Tj
+0 1 -1 0 247.6 36 Tm
+(For more help on directory/topic, type "help topic".) Tj
+0 1 -1 0 270.7 36 Tm
+(>> help elmat) Tj
+0 1 -1 0 286.1 44.4 Tm
+(Elementary matrices and matrix manipulation.) Tj
+0 1 -1 0 301.5 44.4 Tm
+(Elementary matrices.) Tj
+0 1 -1 0 309.2 52.8 Tm
+(zeros       - Zeros array.) Tj
+0 1 -1 0 316.9 52.8 Tm
+(ones        - Ones array.) Tj
+0 1 -1 0 324.6 52.8 Tm
+(eye         - Identity matrix.) Tj
+0 1 -1 0 332.3 52.8 Tm
+(repmat      - Replicate and tile array.) Tj
+0 1 -1 0 340 52.8 Tm
+(rand        - Uniformly distributed random numbers.) Tj
+0 1 -1 0 347.7 52.8 Tm
+(randn       - Normally distributed random numbers.) Tj
+0 1 -1 0 355.4 52.8 Tm
+(linspace    - Linearly spaced vector.) Tj
+0 1 -1 0 363.1 52.8 Tm
+(logspace    - Logarithmically spaced vector.) Tj
+0 1 -1 0 370.8 52.8 Tm
+(meshgrid    - X and Y arrays for 3-D plots.) Tj
+0 1 -1 0 378.5 52.8 Tm
+(:           - Regularly spaced vector and index into matrix.) Tj
+0 1 -1 0 393.9 44.4 Tm
+(Basic array information.) Tj
+0 1 -1 0 401.6 52.8 Tm
+(size        - Size of matrix.) Tj
+0 1 -1 0 409.3 52.8 Tm
+(length      - Length of vector.) Tj
+0 1 -1 0 417 52.8 Tm
+(disp        - Display matrix or text.) Tj
+0 1 -1 0 424.7 52.8 Tm
+(isempty     - True for empty matrix.) Tj
+0 1 -1 0 432.4 52.8 Tm
+(isequal     - True if arrays are identical.) Tj
+0 1 -1 0 440.1 52.8 Tm
+(isnumeric   - True for numeric arrays.) Tj
+0 1 -1 0 447.8 52.8 Tm
+(islogical   - True for logical array.) Tj
+0 1 -1 0 455.5 52.8 Tm
+(logical     - Convert numeric values to logical.) Tj
+0 1 -1 0 470.9 44.4 Tm
+(Matrix manipulation.) Tj
+0 1 -1 0 478.6 52.8 Tm
+(reshape     - Change size.) Tj
+0 1 -1 0 486.3 52.8 Tm
+(diag        - Diagonal matrices and diagonals of matrix.) Tj
+0 1 -1 0 494 52.8 Tm
+(tril        - Extract lower triangular part.) Tj
+0 1 -1 0 501.7 52.8 Tm
+(triu        - Extract upper triangular part.) Tj
+0 1 -1 0 509.4 52.8 Tm
+(fliplr      - Flip matrix in left/right direction.) Tj
+0 1 -1 0 517.1 52.8 Tm
+(flipud      - Flip matrix in up/down direction.) Tj
+0 1 -1 0 524.8 52.8 Tm
+(find        - Find indices of nonzero elements.) Tj
+0 1 -1 0 532.5 52.8 Tm
+(end         - Last index.) Tj
+0 1 -1 0 540.2 52.8 Tm
+(sub2ind     - Linear index from multiple subscripts.) Tj
+0 1 -1 0 547.9 52.8 Tm
+(ind2sub     - Multiple subscripts from linear index.) Tj
+0 1 -1 0 563.3 44.4 Tm
+(Special variables and constants.) Tj
+0 1 -1 0 571 52.8 Tm
+(ans         - Most recent answer.) Tj
+0 1 -1 0 578.7 52.8 Tm
+(eps         - Floating point relative accuracy.) Tj
+0 1 -1 0 586.4 52.8 Tm
+(realmax     - Largest positive floating point number.) Tj
+0 1 -1 0 32 436.3 Tm
+(realmin     - Smallest positive floating point number.) Tj
+0 1 -1 0 39.7 436.3 Tm
+(pi          - 3.1415926535897....) Tj
+0 1 -1 0 47.4 436.3 Tm
+(i, j        - Imaginary unit.) Tj
+0 1 -1 0 55.1 436.3 Tm
+(inf         - Infinity.) Tj
+0 1 -1 0 62.8 436.3 Tm
+(NaN         - Not-a-Number.) Tj
+0 1 -1 0 70.5 436.3 Tm
+(isnan       - True for Not-a-Number.) Tj
+0 1 -1 0 78.2 436.3 Tm
+(isinf       - True for infinite elements.) Tj
+0 1 -1 0 85.9 436.3 Tm
+(isfinite    - True for finite elements.) Tj
+0 1 -1 0 93.6 436.3 Tm
+(flops       - Floating point operation count.) Tj
+0 1 -1 0 116.7 419.5 Tm
+(>> help elfun) Tj
+0 1 -1 0 132.1 427.9 Tm
+(Elementary math functions.) Tj
+0 1 -1 0 147.5 427.9 Tm
+(Trigonometric.) Tj
+0 1 -1 0 155.2 436.3 Tm
+(sin         - Sine.) Tj
+0 1 -1 0 162.9 436.3 Tm
+(sinh        - Hyperbolic sine.) Tj
+0 1 -1 0 170.6 436.3 Tm
+(asin        - Inverse sine.) Tj
+0 1 -1 0 178.3 436.3 Tm
+(asinh       - Inverse hyperbolic sine.) Tj
+0 1 -1 0 186 436.3 Tm
+(cos         - Cosine.) Tj
+0 1 -1 0 193.7 436.3 Tm
+(cosh        - Hyperbolic cosine.) Tj
+0 1 -1 0 201.4 436.3 Tm
+(acos        - Inverse cosine.) Tj
+0 1 -1 0 209.1 436.3 Tm
+(acosh       - Inverse hyperbolic cosine.) Tj
+0 1 -1 0 216.8 436.3 Tm
+(tan         - Tangent.) Tj
+0 1 -1 0 224.5 436.3 Tm
+(tanh        - Hyperbolic tangent.) Tj
+0 1 -1 0 232.2 436.3 Tm
+(atan        - Inverse tangent.) Tj
+0 1 -1 0 239.9 436.3 Tm
+(atan2       - Four quadrant inverse tangent.) Tj
+0 1 -1 0 247.6 436.3 Tm
+(atanh       - Inverse hyperbolic tangent.) Tj
+0 1 -1 0 255.3 436.3 Tm
+(sec         - Secant.) Tj
+0 1 -1 0 263 436.3 Tm
+(sech        - Hyperbolic secant.) Tj
+0 1 -1 0 270.7 436.3 Tm
+(csc         - Cosecant.) Tj
+0 1 -1 0 278.4 436.3 Tm
+(csch        - Hyperbolic cosecant.) Tj
+0 1 -1 0 286.1 436.3 Tm
+(cot         - Cotangent.) Tj
+0 1 -1 0 293.8 436.3 Tm
+(coth        - Hyperbolic cotangent.) Tj
+0 1 -1 0 309.2 427.9 Tm
+(Exponential.) Tj
+0 1 -1 0 316.9 436.3 Tm
+(exp         - Exponential.) Tj
+0 1 -1 0 324.6 436.3 Tm
+(log         - Natural logarithm.) Tj
+0 1 -1 0 332.3 436.3 Tm
+(log10       - Common \(base 10\) logarithm.) Tj
+0 1 -1 0 340 436.3 Tm
+(sqrt        - Square root.) Tj
+0 1 -1 0 355.4 427.9 Tm
+(Complex.) Tj
+0 1 -1 0 363.1 436.3 Tm
+(abs         - Absolute value.) Tj
+0 1 -1 0 370.8 436.3 Tm
+(angle       - Phase angle.) Tj
+0 1 -1 0 378.5 436.3 Tm
+(conj        - Complex conjugate.) Tj
+0 1 -1 0 386.2 436.3 Tm
+(imag        - Complex imaginary part.) Tj
+0 1 -1 0 393.9 436.3 Tm
+(real        - Complex real part.) Tj
+0 1 -1 0 401.6 436.3 Tm
+(isreal      - True for real array.) Tj
+0 1 -1 0 417 427.9 Tm
+(Rounding and remainder.) Tj
+0 1 -1 0 424.7 436.3 Tm
+(fix         - Round towards zero.) Tj
+0 1 -1 0 432.4 436.3 Tm
+(floor       - Round towards minus infinity.) Tj
+0 1 -1 0 440.1 436.3 Tm
+(ceil        - Round towards plus infinity.) Tj
+0 1 -1 0 447.8 436.3 Tm
+(round       - Round towards nearest integer.) Tj
+0 1 -1 0 455.5 436.3 Tm
+(mod         - Modulus \(signed remainder after division\).) Tj
+0 1 -1 0 463.2 436.3 Tm
+(rem         - Remainder after division.) Tj
+0 1 -1 0 470.9 436.3 Tm
+(sign        - Signum.) Tj
+0 1 -1 0 494 419.5 Tm
+(>> help lang) Tj
+0 1 -1 0 509.4 427.9 Tm
+(Programming language constructs.) Tj
+0 1 -1 0 524.8 427.9 Tm
+(Control flow.) Tj
+0 1 -1 0 532.5 436.3 Tm
+(if          - Conditionally execute statements.) Tj
+0 1 -1 0 540.2 436.3 Tm
+(else        - IF statement condition.) Tj
+0 1 -1 0 547.9 436.3 Tm
+(elseif      - IF statement condition.) Tj
+0 1 -1 0 555.6 436.3 Tm
+(end         - Terminate scope of FOR, WHILE, SWITCH and IF.) Tj
+0 1 -1 0 563.3 436.3 Tm
+(for         - Repeat statements a specific number of times.) Tj
+0 1 -1 0 571 436.3 Tm
+(while       - Repeat statements an indefinite number of times.) Tj
+0 1 -1 0 578.7 436.3 Tm
+(break       - Terminate execution of WHILE or FOR loop.) Tj
+0 1 -1 0 586.4 436.3 Tm
+(switch      - Switch among several cases based on expression.) Tj
+ET
+Q
+endstream
+endobj
+8 0 obj
+8258
+endobj
+3 0 obj
+<<
+/Type /Page
+/MediaBox [0 0 612 792]
+/Parent 2 0 R
+/Resources << /ProcSet [/PDF /Text]
+/Font <<
+/R6 6 0 R
+>>
+>>
+/Contents [
+4 0 R
+7 0 R
+]
+>>
+endobj
+10 0 obj
+<< /Length 11 0 R >>
+stream
+q
+endstream
+endobj
+11 0 obj
+2
+endobj
+12 0 obj
+<< /Type /Font /Name /R12 /Subtype /Type1 /BaseFont /Courier >>
+endobj
+13 0 obj
+<< /Length 14 0 R >>
+stream
+BT
+/R12 7 Tf
+0 1 -1 0 32 52.8 Tm
+(case        - SWITCH statement case.) Tj
+0 1 -1 0 39.7 52.8 Tm
+(otherwise   - Default SWITCH statement case.) Tj
+0 1 -1 0 47.4 52.8 Tm
+(return      - Return to invoking function.) Tj
+0 1 -1 0 62.8 44.4 Tm
+(Evaluation and execution.) Tj
+0 1 -1 0 70.5 52.8 Tm
+(eval        - Execute string with MATLAB expression.) Tj
+0 1 -1 0 78.2 52.8 Tm
+(feval       - Execute function specified by string.) Tj
+0 1 -1 0 85.9 52.8 Tm
+(run         - Run script.) Tj
+0 1 -1 0 101.3 44.4 Tm
+(Scripts, functions, and variables.) Tj
+0 1 -1 0 109 52.8 Tm
+(script      - About MATLAB scripts and M-files.) Tj
+0 1 -1 0 116.7 52.8 Tm
+(function    - Add new function.) Tj
+0 1 -1 0 124.4 52.8 Tm
+(global      - Define global variable.) Tj
+0 1 -1 0 132.1 52.8 Tm
+(mfilename   - Name of currently executing M-file.) Tj
+0 1 -1 0 139.8 52.8 Tm
+(exist       - Check if variables or functions are defined.) Tj
+0 1 -1 0 147.5 52.8 Tm
+(isglobal    - True for global variables.) Tj
+0 1 -1 0 162.9 44.4 Tm
+(Argument handling.) Tj
+0 1 -1 0 170.6 52.8 Tm
+(nargchk     - Validate number of input arguments.) Tj
+0 1 -1 0 178.3 52.8 Tm
+(nargin      - Number of function input arguments.) Tj
+0 1 -1 0 186 52.8 Tm
+(nargout     - Number of function output arguments.) Tj
+0 1 -1 0 201.4 44.4 Tm
+(Message display.) Tj
+0 1 -1 0 209.1 52.8 Tm
+(error       - Display error message and abort function.) Tj
+0 1 -1 0 216.8 52.8 Tm
+(warning     - Display warning message.) Tj
+0 1 -1 0 224.5 52.8 Tm
+(errortrap   - Skip error during testing.) Tj
+0 1 -1 0 232.2 52.8 Tm
+(disp        - Display an array.) Tj
+0 1 -1 0 239.9 52.8 Tm
+(fprintf     - Display formatted message.) Tj
+0 1 -1 0 247.6 52.8 Tm
+(sprintf     - Write formatted data to a string.) Tj
+0 1 -1 0 263 44.4 Tm
+(Interactive input.) Tj
+0 1 -1 0 270.7 52.8 Tm
+(input       - Prompt for user input. ) Tj
+0 1 -1 0 278.4 52.8 Tm
+(keyboard    - Invoke keyboard from M-file.) Tj
+0 1 -1 0 286.1 52.8 Tm
+(pause       - Wait for user response.) Tj
+0 1 -1 0 309.2 36 Tm
+(>> help ops) Tj
+0 1 -1 0 324.6 44.4 Tm
+(Operators and special characters.) Tj
+0 1 -1 0 340 44.4 Tm
+(Arithmetic operators.) Tj
+0 1 -1 0 347.7 52.8 Tm
+(plus       - Plus                               +    ) Tj
+0 1 -1 0 355.4 52.8 Tm
+(minus      - Minus                              -    ) Tj
+0 1 -1 0 363.1 52.8 Tm
+(mtimes     - Matrix multiply                    *    ) Tj
+0 1 -1 0 370.8 52.8 Tm
+(times      - Array multiply                    .*    ) Tj
+0 1 -1 0 378.5 52.8 Tm
+(mpower     - Matrix power                       ^    ) Tj
+0 1 -1 0 386.2 52.8 Tm
+(power      - Array power                       .^    ) Tj
+0 1 -1 0 393.9 52.8 Tm
+(mldivide   - Backslash or left matrix divide    \\    ) Tj
+0 1 -1 0 401.6 52.8 Tm
+(mrdivide   - Slash or right matrix divide       /    ) Tj
+0 1 -1 0 409.3 52.8 Tm
+(ldivide    - Left array divide                 .\\    ) Tj
+0 1 -1 0 417 52.8 Tm
+(rdivide    - Right array divide                ./    ) Tj
+0 1 -1 0 424.7 52.8 Tm
+(kron       - Kronecker tensor product         kron   ) Tj
+0 1 -1 0 440.1 44.4 Tm
+(Relational operators.) Tj
+0 1 -1 0 447.8 52.8 Tm
+(eq         - Equal                             ==     ) Tj
+0 1 -1 0 455.5 52.8 Tm
+(ne         - Not equal                         ~=     ) Tj
+0 1 -1 0 463.2 52.8 Tm
+(lt         - Less than                          <      ) Tj
+0 1 -1 0 470.9 52.8 Tm
+(gt         - Greater than                       >      ) Tj
+0 1 -1 0 478.6 52.8 Tm
+(le         - Less than or equal                <=     ) Tj
+0 1 -1 0 486.3 52.8 Tm
+(ge         - Greater than or equal             >=     ) Tj
+0 1 -1 0 501.7 44.4 Tm
+(Logical operators.) Tj
+0 1 -1 0 509.4 52.8 Tm
+(and        - Logical AND                        &      ) Tj
+0 1 -1 0 517.1 52.8 Tm
+(or         - Logical OR                         |      ) Tj
+0 1 -1 0 524.8 52.8 Tm
+(not        - Logical NOT                        ~      ) Tj
+0 1 -1 0 532.5 52.8 Tm
+(xor        - Logical EXCLUSIVE OR) Tj
+0 1 -1 0 540.2 52.8 Tm
+(any        - True if any element of vector is nonzero) Tj
+0 1 -1 0 547.9 52.8 Tm
+(all        - True if all elements of vector are nonzero) Tj
+0 1 -1 0 563.3 44.4 Tm
+(Special characters. ) Tj
+0 1 -1 0 571 52.8 Tm
+(colon      - Colon                              : ) Tj
+0 1 -1 0 578.7 52.8 Tm
+(paren      - Parentheses and subscripting      \( \)              ) Tj
+0 1 -1 0 586.4 52.8 Tm
+(paren      - Brackets                          [ ]     ) Tj
+0 1 -1 0 32 436.3 Tm
+(punct      - Continuation                       ...    ) Tj
+0 1 -1 0 39.7 436.3 Tm
+(punct      - Semicolon                          ;      ) Tj
+0 1 -1 0 47.4 436.3 Tm
+(punct      - Comment                            %      ) Tj
+0 1 -1 0 55.1 436.3 Tm
+(punct      - Assignment                         =) Tj
+0 1 -1 0 62.8 436.3 Tm
+(punct      - Quote                              '      ) Tj
+0 1 -1 0 70.5 436.3 Tm
+(transpose  - Transpose                         .') Tj
+0 1 -1 0 78.2 436.3 Tm
+(ctranspose - Complex conjugate transpose        ' ) Tj
+0 1 -1 0 101.3 419.5 Tm
+(>> help matfun) Tj
+0 1 -1 0 116.7 427.9 Tm
+(Matrix functions - numerical linear algebra.) Tj
+0 1 -1 0 132.1 427.9 Tm
+(Matrix analysis.) Tj
+0 1 -1 0 139.8 436.3 Tm
+(norm        - Matrix or vector norm.) Tj
+0 1 -1 0 147.5 436.3 Tm
+(rank        - Matrix rank.) Tj
+0 1 -1 0 155.2 436.3 Tm
+(det         - Determinant.) Tj
+0 1 -1 0 162.9 436.3 Tm
+(null        - Null space.) Tj
+0 1 -1 0 178.3 427.9 Tm
+(Linear equations.) Tj
+0 1 -1 0 186 436.3 Tm
+(\\ and /     - Linear equation solution; use "help slash".) Tj
+0 1 -1 0 193.7 436.3 Tm
+(inv         - Matrix inverse.) Tj
+0 1 -1 0 201.4 436.3 Tm
+(cond        - Condition number with respect to inversion.) Tj
+0 1 -1 0 209.1 436.3 Tm
+(chol        - Cholesky factorization.) Tj
+0 1 -1 0 216.8 436.3 Tm
+(lu          - LU factorization.) Tj
+0 1 -1 0 232.2 427.9 Tm
+(Eigenvalues and singular values.) Tj
+0 1 -1 0 239.9 436.3 Tm
+(eig         - Eigenvalues and eigenvectors.) Tj
+0 1 -1 0 247.6 436.3 Tm
+(svd         - Singular value decomposition.) Tj
+0 1 -1 0 255.3 436.3 Tm
+(poly        - Characteristic polynomial.) Tj
+0 1 -1 0 263 436.3 Tm
+(condeig     - Condition number with respect to eigenvalues.) Tj
+0 1 -1 0 278.4 427.9 Tm
+(Matrix functions.) Tj
+0 1 -1 0 286.1 436.3 Tm
+(expm        - Matrix exponential.) Tj
+0 1 -1 0 293.8 436.3 Tm
+(logm        - Matrix logarithm.) Tj
+0 1 -1 0 301.5 436.3 Tm
+(sqrtm       - Matrix square root.) Tj
+0 1 -1 0 309.2 436.3 Tm
+(funm        - Evaluate general matrix function.) Tj
+0 1 -1 0 332.3 419.5 Tm
+(>> help debug) Tj
+0 1 -1 0 347.7 423.7 Tm
+(Debugging commands.) Tj
+0 1 -1 0 363.1 436.3 Tm
+(dbstop     - Set breakpoint.) Tj
+0 1 -1 0 370.8 436.3 Tm
+(dbclear    - Remove breakpoint.) Tj
+0 1 -1 0 378.5 436.3 Tm
+(dbcont     - Resume execution.) Tj
+0 1 -1 0 386.2 436.3 Tm
+(dbdown     - Change local workspace context.) Tj
+0 1 -1 0 393.9 436.3 Tm
+(dbstack    - List who called whom.) Tj
+0 1 -1 0 401.6 436.3 Tm
+(dbstatus   - List all breakpoints.) Tj
+0 1 -1 0 409.3 436.3 Tm
+(dbstep     - Execute one or more lines.) Tj
+0 1 -1 0 417 436.3 Tm
+(dbtype     - List M-file with line numbers.) Tj
+0 1 -1 0 424.7 436.3 Tm
+(dbup       - Change local workspace context.) Tj
+0 1 -1 0 432.4 436.3 Tm
+(dbquit     - Quit debug mode.) Tj
+ET
+Q
+endstream
+endobj
+14 0 obj
+7209
+endobj
+9 0 obj
+<<
+/Type /Page
+/MediaBox [0 0 612 792]
+/Parent 2 0 R
+/Resources << /ProcSet [/PDF /Text]
+/Font <<
+/R12 12 0 R
+>>
+>>
+/Contents [
+10 0 R
+13 0 R
+]
+>>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [
+3 0 R
+9 0 R
+] /Count 2
+>>
+endobj
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R
+>>
+endobj
+15 0 obj
+<< /CreationDate (D:19980107164106)
+/Producer (Aladdin Ghostscript 5.03)
+>>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000016317 00000 n 
+0000016252 00000 n 
+0000008494 00000 n 
+0000000015 00000 n 
+0000000069 00000 n 
+0000000086 00000 n 
+0000000164 00000 n 
+0000008474 00000 n 
+0000016090 00000 n 
+0000008652 00000 n 
+0000008708 00000 n 
+0000008726 00000 n 
+0000008806 00000 n 
+0000016069 00000 n 
+0000016366 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R /Info 15 0 R
+>>
+startxref
+16458
+%%EOF

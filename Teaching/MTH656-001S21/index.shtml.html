@@ -1,0 +1,381 @@
+<html>
+
+<head>
+<title>MTH 656/659-001 S21</title>
+</head>
+
+<body>
+
+<center>
+  <h1>MTH 656 - Sec 001</h1>
+    <h3>(Cross-listed with MTH659 for those who have previously taken a different MTH656)</h3>
+<h1>Numerical Analysis:<br>
+Uncertainty Quantification
+</h1>
+
+<p>
+<h3>
+MWF 1:00-1:50PM<br>Zoom<br>
+Spring 2021<p>
+<!--Final Presentations: M 1400-1550 6/11/07-->
+</h3>
+<br>
+
+
+
+
+<table border=0 cellpadding=0>
+<tr><td><h3>Professor: <td><h3><a href="../../index.html">Dr. Nathan Louis Gibson</a> &nbsp;
+<SCRIPT language="javascript"> 
+<!--
+var contact = "(click to email)"
+var email = "gibsonn"
+var emailHost = "oregonstate.edu"
+document.write("<a href=" + "mail" + "to:" + email + "&#64;" + emailHost 
++ 
+">" + contact + "</a>") 
+//-->
+</SCRIPT>
+
+<tr><td><h3>Office: <td><h3>Zoom
+<tr><td><h3>Office Hours: <td><h3>TBD</h3>
+<tr><td><h3>Course Website:&nbsp; </h3>
+<td><h3>https://sites.science.oregonstate.edu/~gibsonn/Teaching/MTH656-001S21</h3>
+
+<!--<br>
+<tr><td><h3>Optional Texts:
+<td><h3>C. T. Kelley, 
+<a href="http://www.ec-securehost.com/SIAM/FR18.html">
+Iterative Methods for Optimization</a> (download from <a
+href="http://www.siam.org/books/textbooks/download.php">here</a> for free)
+<tr><td><h3>Note:
+<td><h3>Both texts are published by <a
+href="http://www.siam.org/">SIAM</a>, and current SIAM members get
+<i>30%</i> off list price.  <br>So be sure to sign up for your <a
+href="http://www.siam.org/membership/individual/free.php">free
+membership</a>! 
+-->
+</table>
+</center>
+<p>
+
+
+<center>
+<table cellpadding=10  width="80%"><tr><td><ul><h3>Contents</h3>
+<li><a href="outline.shtml.html">Outline</a>
+<li><a href="index.shtml.html#Description">Course Description</a>
+<li><a href="index.shtml.html#Grades">Grades</a>
+<li><a href="index.shtml.html#Matlab">Matlab</a>
+<li><a href="index.shtml.html#Homework">Homework</a>
+<!--<li><a href="#Labs">Computer Assignments</a>-->
+<li><a href="index.shtml.html#Project">Final Project</a>
+<li><a href="index.shtml.html#Supplements">Supplements</a>
+<!--<li><a href="announce2014.pdf">Flyer</a>-->
+</ul><td>&nbsp;<td>
+<img width="100%" src="Exp1.jpg">
+</tr></table>
+</center>
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Description">
+<h3>Course Description</h3>
+
+<center>
+<table cellpadding=10 width="80%"><tr><td width="50%"><h4>Background:</h4>
+Accurate estimates for the propagation of uncertainty through complex systems is necessary for predictive simulation, robust design, and failure analysis. This course is primarily concerned with the numerical solution of differential equations which include uncertainty, either in system parameters, source terms, or in initial/boundary conditions.<td>&nbsp;<td><center>
+<img width="100%" src="examplePCSC.png"><br><small>Fig: Stochastic Galerkin approximation for a Random ODE</small></center>
+</tr></table>
+</center>
+
+
+<center>
+<table cellpadding=10  width="80%"><tr><td><h4>Content:</h4>
+In this course we will develop basic mathematical foundations and algorithmic aspects of  stochastic computations and uncertainty quantification theory. 
+The necessary background in polynomial approximation, numerical integration, and probability theory will be developed.  
+While the emphasis will be on random differential equations, stochastic differential equations will also be discussed.
+Methods covered will include Karhunen–Loève expansion, Stochastic Galerkin including generalized Polynomial Chaos, Stochastic Collocation including Smolyak sparse grids, Spectral Stochastic Finite Element Method,  Euler-Maruyama method for SDEs, among others.
+Topics will include convergence, stability, error estimates and implementation issues.
+As time allows, we will discuss challenges arising from high-dimensional problems, inverse problems/robust optimization and data assimilation.
+The course will provide a working understanding of several numerical solution methods as well as MATLAB sample codes for examples of applications.
+</tr></table>
+</center>
+<p>
+
+
+
+<center>
+  <table cellpadding=1><tr><td>
+	<center>
+	  <img width="50%" src="bridge10.png"><br><small>Fig: Karhunen–Loève expansion approximation to a Brownian Bridge</small>
+	</center>
+  </tr></table>
+</center>
+<p>
+
+
+<center>
+<table cellpadding=10  width="80%"><tr><td><h4>Learning Outcomes:</h4>
+The course is intended for graduate students of mathematics, computer science, statistics, and other science and engineering disciplines. The content of the course is largely self-contained.  For general
+pre-requisites, students should have some familiarity with probability, linear algebra, ordinary and partial differential equations, and introductory numerical analysis. Please contact the instructor with questions about background.<p>
+
+Measurable Student Learning Outcomes: A successful student in MTH 656/659 will be able to:
+<ul>
+  <li>Model sources of uncertainty for a particular problem
+  <li>Identify the appropriate method for uncertainty quatification in a given application
+  <li>Apply standard uncertainty quantification techniques to systems such as random ODEs and stochastic ODEs
+  <li>Assess convergence rates of schemes
+  <li>Analyze stability and accuracy properties of schmes
+  <li>Synthesize fully discrete schemes by incorporating temporal, spatial and stochastic discretizations
+  <li>Evaluate trade-offs of accuracy and efficiency of methods
+</ul>
+</tr></table>
+</center>
+
+
+
+
+<center>
+<table cellpadding=10  width="80%"><tr><td><h4>Text:</h4>
+There is no required text for the course, but the following are recommended (in order of importance):
+<ol>
+<li> Dongbin Xiu. Numerical methods for stochastic computations: a spectral method approach.
+Princeton University Press, 2010.
+<li> Ralph C Smith. Uncertainty Quantification: Theory, Implementation, and Applications, volume 12. SIAM, 2013.
+<li>Desmond J. Higham, <a href="http://www.caam.rice.edu/~cox/stoch/dhigham.pdf">An Algorithmic Introduction to Numerical Simulation of Stochastic Differential Equations</a>, SIAM Review, vol 43, No 3, pp 525-546, 2001.
+<li>T.J. Sullivan. Introduction to Uncertainty Quantification, Springer, 2015.
+<li>Kloeden and Platen. Numerical Solution of Stochastic Differential Equations, Springer, 1999.
+<li> Roger G Ghanem and Pol D Spanos. Stochastic Finite Elements: A Spectral Approach. Courier
+Dover Publications, 2003.
+<li> Olivier P Le Maitre and Omar M Knio. Spectral methods for uncertainty quantification: with
+applications to computational fluid dynamics. Springer, 2010.
+
+</ol>
+</tr></table>
+</center>
+<p>
+<p>
+
+
+
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Grades">
+<h3>Grades</h3>
+
+Course requirements will be homework assignments, which will consist of a mixture of
+analytical work and numerical computations with MATLAB, as well as a term project
+on a topic chosen by the student.<p>
+
+<h4>Grade Distribution:</h4>
+<table>
+<tr><td>Homework <td>50%
+<tr><td>Final Project<td>50%
+<tr><td><b>Total</b> <td>100%
+</table>
+<br>
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Homework">
+<h3>Homework</h3>
+
+Homework is required for this course.  There will be a few short
+assignments, and they will be posted on the website.  Problems will
+reinforce theoretical and computational concepts from lecture.
+Students are encouraged to 
+work together, but must turn in individual papers.   
+<p>
+
+<ul>
+<li><a href="hw1.pdf">Homework 1</a> [Karhunen–Loève Expansion]
+<ul><li><a href="Supplements/KLCodes.zip">KL Codes</a>
+<li><a href="Supplements/bridge.m">Brownian Bridge simulation</a></ul>
+
+<li><a href="hw2.pdf">Homework 2</a> [Polynomial Chaos Expansion]
+
+<li><a href="hw3.pdf">Homework 3</a> [Stochastic Collocation]
+<ul><li><a href="Supplements/SCcodes.zip">SC codes</a></ul>
+
+<li><a href="hw4.pdf">Homework 4</a> [Euler–Maruyama]
+<ul><li><a href="Supplements/EMcodes.zip">EM codes</a></ul>
+
+</ul>
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Project">
+<h3>Term Project</h3>
+
+<p>
+A computational/mathematical project is required for this course.  Students must work
+individually on a topic/problem of their choice involving random or stochastic problems
+(can be from research/thesis work).  Students must submit a typed (less
+than or equal to two pages) research proposal, including questions to be
+answered midway through the course.  
+
+Final papers will be submitted as a typed report, including tables or
+graphs as figures with captions and references to these inside the
+body of the text, and a bibliography with at least two external sources.  
+Each student will give brief (10 minute) presentation on their results during the last day of classes or the
+day reserved for a final exam.
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Matlab">
+<h3>Matlab</h3>
+
+<!--Matlab is required for this course.-->
+Matlab codes will be provided for homework assigments.
+<!--Matlab is
+preferred due to the integration of computation and visualization.--
+<!--, and
+the fact that the text book authors provide support.  
+Online resources,
+including Matlab programs used in the
+text, are available at the <a
+href="http://www.math.montana.edu/~vogel/Book/">author's website</a>.
+Codes for the optional text are also <a
+href="http://www4.ncsu.edu/~ctk/matlab_darts.html">available</a>.
+-->
+<p>
+
+Oregon State University has subscribed to a Total Academic Headcount (TAH) Site License for MATLAB.  This new licensing includes many, but not all MATLAB toolboxes.  OSU faculty, staff and students can install on up to 4 personally-owned devices or computers.
+
+For more information visit <a href="https://softwarelist.oregonstate.edu/software/matlab">Information Services -- MATLAB</a> or <a href="https://matlab.mathworks.com/">matlab.mathworks.com</a>.<p>
+
+
+The following are online resources for learning Matlab:
+<ul>
+<li><a
+href="http://www.mathworks.com/academia/student_center/tutorials/mltutorial_launchpad.html">Tutorial
+from Mathworks</a>
+<li>
+<a href="http://www.math.oregonstate.edu/~higdon/notes/matlab496.pdf"
+TARGET = "_top"> 
+Dr. Higdon's notes on Computational Mathematics </a><br>
+
+
+<li> 
+<!--<a href="http://www.math.mtu.edu/~msgocken/intro/intro.html" TARGET =
+"_top"> 
+Mark S. Gockenbach: A Practical Introduction to MATLAB at MTU</a><br>-->
+
+<li> <a href="http://web.mit.edu/18.06/www/Course-Info/Tcodes.html" TARGET
+= "_top">  MATLAB Teaching Codes at MIT </a><br>
+<!--<li> <a href="http://people.oregonstate.edu/~peterseb/mth355/docs/355f2001_matlab_intro_1.html">Inroduction to Matlab by Bent E. Petersen</a>-->
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlabref.pdf">Matlab Reference Card</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/MatlabTutorial.mlx">Matlab Tutorial</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlablec.pdf">Matlab Introduction</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlabdiary.txt">Sample Matlab diary</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/Sample.m">Sample Publishable Script</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/Sample.pdf">Sample Published Script</a>
+
+<!--<p>*NEW* MATLAB Tutor in the MLC Computer lab.  <a href="/mlc_softwaretutor">Click here for more information.</a> -->
+</ul>
+
+
+
+
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Supplements"> 
+<h3>Supplements</h3>
+
+<p>
+
+    <!--
+<dl><dt>Introduction to Numerical Analysis (from Atkinson-Han):
+<dd><a href="Supplements/sec1_1.pdf">Sec 1.1</a>
+<dd><a href="Supplements/sec1_2.pdf">Sec 1.2</a>
+<dd><a href="Supplements/sec1_3.pdf">Sec 1.3</a>
+<dd><a href="Supplements/modeling.pdf">Math Modeling</a>
+<p>
+</dl>
+-->
+    
+    <dl><dt>Presentations:
+	<dd><a href="../../AMC2018.pdf">Uncertainty Quantification Methods with
+Applications</a>   
+<dd>Gradient-based Methods for
+Optimization: <a href="http://math.oregonstate.edu/~gibsonn/optpart1.pdf">Part 1</a> &amp; <a
+href="http://math.oregonstate.edu/~gibsonn/optpart2.pdf">Part 2</a>
+<dd><a href="Supplements/JMM2011.pdf">Electromagnetic Relaxation Time Distribution
+Inverse Problems in the Time-domain</a>
+<dd><a href="Supplements/MSSS_Talk.pdf">Finite Difference, Finite Element and Finite
+Volume Methods for the Numerical Solution of PDEs</a>
+<dd><a href="http://www.math.oregonstate.edu/~gibsonn/AMC-Mar2013.pdf">Polynomial Chaos Approach for Maxwell's Equations in Dispersive Media</a>
+<dd><a href="http://www.math.oregonstate.edu/~gibsonn/AMC2011.pdf">Stochastic Spectral Approaches to Bayesian Inference</a>
+<p>
+</dl>
+
+<dl><dt>Samples:
+<dd><a href="Samples/examplePCSC.m">Comparision of Stochastic Galerkin and Stochastic Collocation for a simple example scalar linear ODE</a>
+<dd><a href="Supplements/opt.zip">Files for creating plots in Optimization presentation</a>
+<!--<dd><a href="Samples/ballvsAball.m">Script demonstrating action on unit ball</a>
+<dd><a href="Samples/svdclown.m">Script demonstrating SVD image compression</a>
+<dd><a href="http://www.mathworks.com/moler/ncm/imagesvd.m">Fancier version
+from Cleve Moler</a>-->
+<dd><a href="Supplements/template.zip">Sample Beamer Presentation</a>
+
+<dd><a href="http://people.oregonstate.edu/~dimcoviz/reference/">Sample Latex Report</a><p>
+
+</dl>
+
+<!--
+<dl><dt>SIAM UQ 2012 Minitutorials:
+<dd><a href="https://live.blueskybroadcast.com/bsb/client/CL_DEFAULT.asp?Client=975312&PCAT=4072&CAT=4287">Index</a>
+<dd><a href="https://live.blueskybroadcast.com/bsb/client/CL_DEFAULT.asp?Client=975312&PCAT=4072&CAT=5913">Analysis of SPDEs and Numerical Methods for Uncertainty Quantification - Part I of II</a>
+<dd><a href="https://live.blueskybroadcast.com/bsb/client/CL_DEFAULT.asp?Client=975312&PCAT=4072&CAT=5914">Analysis of SPDEs and Numerical Methods for Uncertainty Quantification - Part II of II</a>
+<dd>Slides: 
+<a href="http://people.sc.fsu.edu/~jburkardt/presentations/siam_uq_2012_part1.pdf">Part I</a>
+<a href="http://people.sc.fsu.edu/~jburkardt/presentations/siam_uq_2012_part2.pdf">Part II</a>
+<a href="http://people.sc.fsu.edu/~jburkardt/presentations/siam_uq_2012_part3.pdf">Part III</a>
+</dl>
+-->
+
+<dl><dt>References:
+
+<dd><a href="Supplements/McKenzie.pdf">McKenzie Masters Paper</a>
+<dd><a href="https://team.inria.fr/moise/files/2012/03/Nodet_Intro_DataAssimilation.pdf">Intro to Data Assimilation</a>
+
+<dd><a href="http://www.cs.unc.edu/~welch/kalman/media/pdf/maybeck_ch1.pdf">Intro to Kalman Filter</a>
+
+<dd><a href="Supplements/KalmanFilter.pdf">Kalman Filter via Linear Algebra</a>
+
+<dd><a href="http://epubs.siam.org/doi/abs/10.1137/050645142">Convergence of Stochastic Collocation</a>
+</dl>
+
+
+
+<p>
+<hr width="50%">
+<p>
+
+
+<address>
+<!--Last updated:-->
+<!--config timefmt="%a %b %d %H:%M:%S %Z %Y" -->
+<!--flastmod file="index.shtml" -->
+</address>
+
+</body>
+</html>

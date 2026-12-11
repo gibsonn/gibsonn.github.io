@@ -1,0 +1,375 @@
+<html>
+
+<head>
+<title>MTH 452/552-010 W22</title>
+</head>
+
+<body>
+
+<center>
+<h1>Numerical solution of ordinary differential equations<br>
+MTH 452/552</h1>
+<p>
+
+<h3>
+MWF 10:00-10:50<br>
+Winter 2022<p>
+
+<!--Final Exam: W 9:30-11:30 3/17/21 -->
+</h3>
+</center>
+
+
+
+<center>
+<table border=0 cellpadding=0 width="70%">
+<tr><td><h3>Professor: <td><h3>Dr. Nathan Louis Gibson &nbsp;
+<SCRIPT language="javascript"> 
+<!--
+var contact = "(click to email)"
+var email = "gibsonn"
+var emailHost = "math.oregonstate.edu"
+document.write("<a href=" + "mail" + "to:" + email + "&#64;" + emailHost 
++ 
+">" + contact + "</a>") 
+//-->
+</SCRIPT></h3>
+
+<tr><td><h3>Office:</h3> <td><h3>Kidder 056</h3>
+<tr><td><h3>Office Hours:</h3> <td><h3>MWF 11-11:50</h3>
+<tr><td><h3>Course Website:&nbsp;&nbsp; </h3>
+<td><h3>https://sites.science.oregonstate.edu/~gibsonn/Teaching/MTH552-010W22/</h3>
+<tr><td><h3>Text Book<br> (for&nbsp;452/552&nbsp;and&nbsp;453/553):&nbsp;&nbsp;<br>Required<br><br><br><br><br><br><br>
+<td><h3>
+Randy LeVeque,  <a href =
+"https://faculty.washington.edu/rjl/fdmbook/" TARGET =
+"_TOP"><i>Finite Difference Methods for Ordinary and Partial
+	Differential Equations</i>, SIAM</a> (SIAM Member price: $52.15)
+<br>So be sure to sign up for your <a
+href="http://www.siam.org/students/chapters/free_mem.php">free
+membership</a> through our student chapter! </h3><br>
+To formally become a member of the chapter, do the following 
+<ol>
+<li> Find an organization page: 
+    https://clubs.oregonstate.edu/findclubs
+
+<li> Search: 'Society of Industrial and Applied Mathematics'
+
+<li>Click + Join Now. (Need OSU log-in)
+</ol>
+
+</table>
+</center>
+<p>
+
+
+
+
+<ul><h3>Contents</h3>
+<li><a href="outline.shtml.html">Outline</a>
+<li><a href="index.shtml.html#Description">Course Description</a>
+<li><a href="index.shtml.html#Matlab">Matlab</a>
+<li><a href="index.shtml.html#Grades">Grades</a>
+<li><a href="index.shtml.html#Homework">Homework</a>
+<!--<li><a href="#Labs">Labs</a>-->
+<li><a href="index.shtml.html#Exams">Exams</a>
+<li><a href="index.shtml.html#Links">Links</a>
+</ul>
+<p>
+<a href="backup.shtml.html" onmouseover="window.status=' '; return true"><hr width="50%"></a>
+<p>
+
+<a name="Description">
+<h3>Course Description</h3>
+
+
+<b>Catalog Description:</b> Numerical solution of initial-value problems using Runge-Kutta methods and linear multistep methods; introduction to boundary-value problems. Analysis of stability, accuracy, and implementation of methods. 
+<br>
+<b>Credits:</b> 3
+<p> 
+
+In this course we will study algorithms for the numerical solution of
+initial-value problems using Runge-Kutta methods and linear multistep
+methods, as well as provide an introduction to boundary-value
+problems.
+ 
+Analytical (stability, accuracy, and convergence) and practical
+(implementation) properties of these methods will be
+examined. Students will get computational experience in applying the 
+algorithms studied using the MATLAB problem-solving environment.  
+<p>
+
+Specifically, we will begin by analyzing systems of linear ODEs,
+discuss one-step and multi-step methods including predictor-corrector
+methods.  Then we will discuss zero-stability, absolute stability and
+stability regions for various methods.  Lastly, we will describe the
+problem of stiff ODEs and examine methods which may help.
+<p>
+
+<b> Prerequisites</b>: Familiarity with basic properties of
+differential equations (MTH 256) and matrices (MTH 341 or 306), and
+some programming experience (preferably with MATLAB) is
+required.  Those who have taken the equivalent of MTH351 or MTH451/551
+would be well-prepared.  Students who are not sure about prerequisites
+are encouraged to talk to me. <p>
+
+<b>Measurable Student Learning Outcomes:</b> A successful student in MTH 452 will be able to:
+<ul>
+<li>Apply basic finite difference schemes for ODEs
+<li>Identify the appropriate method for an ODE in a given application
+<li>Assess stability and accuracy of schemes
+<li>Describe and comprehend important concepts such as Consistency, Stability and Convergence
+</ul>
+
+A successful student in MTH 552 will additionally be able to:
+<ul>
+<li>Synthesize lower order formulas to generate higher order ones
+<li>Analyze stability and accuracy properties of families of schemes
+<li>Evaluate trade-offs of accuracy and efficiency of methods
+</ul>
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Matlab">
+<h3>Matlab</h3>
+
+
+The programming language for this course is MATLAB. 
+
+Oregon State University has subscribed to a Total Academic Headcount (TAH) Site License for MATLAB.  This new licensing includes many, but not all MATLAB toolboxes.  OSU faculty, staff and students can install on up to 4 personally-owned devices or computers.
+
+For more information visit <a href="https://softwarelist.oregonstate.edu/software/matlab">Information Services -- MATLAB</a> or <a href="https://matlab.mathworks.com/">matlab.mathworks.com</a>.<p>
+
+
+The following are online resources for learning Matlab:
+<ul>
+<li><a
+href="http://www.mathworks.com/academia/student_center/tutorials/mltutorial_launchpad.html">Tutorial
+from Mathworks</a>
+<li>
+<a href="http://www.math.oregonstate.edu/~higdon/notes/matlab496.pdf"
+TARGET = "_top"> 
+Dr. Higdon's notes on Computational Mathematics </a><br>
+
+
+<li> 
+<!--<a href="http://www.math.mtu.edu/~msgocken/intro/intro.html" TARGET =
+"_top"> 
+Mark S. Gockenbach: A Practical Introduction to MATLAB at MTU</a><br>-->
+
+<li> <a href="http://web.mit.edu/18.06/www/Course-Info/Tcodes.html" TARGET
+= "_top">  MATLAB Teaching Codes at MIT </a><br>
+<!--<li> <a href="http://people.oregonstate.edu/~peterseb/mth355/docs/355f2001_matlab_intro_1.html">Inroduction to Matlab by Bent E. Petersen</a>-->
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlabref.pdf">Matlab Reference Card</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/MatlabTutorial.mlx">Matlab Tutorial</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlablec.pdf">Matlab Introduction</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlabdiary.txt">Sample Matlab diary</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/Sample.m">Sample Publishable Script</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/Sample.pdf">Sample Published Script</a>
+
+<!--<p>*NEW* MATLAB Tutor in the MLC Computer lab.  <a href="/mlc_softwaretutor">Click here for more information.</a> -->
+</ul>
+
+
+
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Grades">
+<h3>Grades</h3>
+
+<h4>Grade Distribution</h4>
+<table>
+<tr><td>Homework <td>40%
+<!--<tr><td>Labs <td>20%-->
+<tr><td>Midterm <td>30%
+<tr><td>Final <td>30%
+<tr><td><b>Total</b> <td>100%
+</table>
+<br>
+
+<h4>Grade Scale</h4>
+<table>
+<tr><td>A  <td>93
+<tr><td>A- <td>90
+<tr><td>B+ <td>87
+<tr><td>B  <td>83
+<tr><td>B- <td>80
+<tr><td>C+ <td>77
+<tr><td>C  <td>73
+<tr><td>C- <td>70
+<tr><td>D+ <td>67
+<tr><td>D  <td>63
+<tr><td>D- <td>60
+</table>
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Homework">
+<h3>Homework</h3>
+
+
+
+Homework is required for this course.  Assignments will be mostly self-contained, but possibly referencing problems from the text book.
+Some problems will require programming and/or computational experimentation.
+This is not a programming course, thus many algorithms will be coded for you.  However, you will need to know how to fix, modify and use MATLAB
+codes.  
+
+Assignments will be posted on <a href="https://canvas.oregonstate.edu/">Canvas</a>.
+
+<p>
+
+Assignments should be completed individually.  You may confer with fellow
+students in general terms, but must write code and solutions on your own.
+<p>
+
+<!--<b>552:</b> denotes a problem that
+is required only for students enrolled in MTH 552, but can serve as
+extra credit for MTH 452 students.<br>
+<b>452:</b> denotes a problem that is optional for MTH 552 students.
+<p>
+
+552 students will be held to a higher standard and should submit work that is sufficiently rigorous.
+
+
+<ul>
+<li><a alt="x" href="HW/HW1/hw1.pdf">HW 1</a> -- Due Jan 21 
+    (<a href="HW/HW1/hw1.tex">tex file</a>)<br> 
+<ul>MATLAB codes:
+<li><a
+href="http://faculty.washington.edu/rjl/fdmbook/matlab/fdstencil.m"><tt>fdstencil.m</tt></a>
+(Note: if you want to see the exact fractions for the
+coefficients, add the following line to the end of this script:
+<tt>disp(sym(c,'r')) </tt> .)
+<li><a
+href="http://faculty.washington.edu/rjl/fdmbook/matlab/fdcoeffF.m"><tt>fdcoeffF.m</tt></a>
+<li><a href="HW/HW1/fderror.m"><tt>fderror.m</tt></a>
+</ul>
+<li><a alt="x" href="HW/HW2/hw2.pdf">HW 2</a> -- Due Feb 2
+    (<a href="HW/HW2/hw2.zip">tex files</a>)<br> 
+<li><a alt="x" href="HW/HW3/hw3.pdf">HW 3</a> -- Due Feb 13 
+    (<a href="HW/HW3/hw3.zip">tex files</a>)<br> 
+<ul>MATLAB codes:
+<li><a
+href="http://faculty.washington.edu/rjl/fdmbook/matlab/odesample.m"><tt>odesample.m</tt></a>
+<li><a
+href="http://faculty.washington.edu/rjl/fdmbook/matlab/odesampletest.m"><tt>odesampletest.m</tt></a>
+<li><a
+href="HW/HW3/fe.m">sample implementation of Forward Euler</a>
+<li><a
+href="HW/HW3/testrk.m">test order conditions for RK methods</a>
+</ul>
+<li><a alt="x" href="HW/HW4/hw4.pdf">HW 4</a> -- Due Mar 4
+    (<a href="HW/HW4/hw4.zip">tex files</a>)<br> 
+<li><a alt="x" href="HW/HW5/hw5.pdf">HW 5</a> -- Due Mar 11
+    (<a href="HW/HW5/hw5.zip">tex files</a>)<br> 
+<ul>MATLAB codes:
+<li><a
+href="http://faculty.washington.edu/rjl/fdmbook/matlab/plotBL.m"><tt>plotBL.m</tt></a>
+<li><a
+href="http://faculty.washington.edu/rjl/fdmbook/matlab/makeplotBL.m"><tt>makeplotBL.m</tt></a>
+<li><a
+href="http://faculty.washington.edu/rjl/fdmbook/matlab/plotS.m"><tt>plotS.m</tt></a>
+<li><a
+href="http://faculty.washington.edu/rjl/fdmbook/matlab/makeplotS.m"><tt>makeplotS.m</tt></a>
+<li><a href="HW/HW5/taylorexp.m"><tt>taylorexp.m</tt></a><br>
+<li><a href="HW/HW5/heun.m"><tt>heun.m</tt> (explicit trapezoidal)</a>
+<li><a href="HW/HW5/rk2.m"><tt>rk2.m</tt> (explicit midpoint)</a>
+<li><a href="HW/HW5/am2si.m"><tt>am2si.m</tt> (1-step, second order AM with
+simple iteration)</a>
+<li><a href="HW/HW5/am2ni.m"><tt>am2ni.m</tt> (1-step, second order AM with
+newton iteration)</a>
+<li><a href="HW/HW5/bdf2si.m"><tt>bdf2si.m</tt> (2-step, second order BDF with
+simple iteration)</a> 
+<li><a href="HW/HW5/bdf2ni.m"><tt>bdf2ni.m</tt> (2-step, second order BDF with
+newton iteration)</a> 
+<li><a href="HW/HW5/runam2.m"><tt>runam2.m</tt> (Stiff Example)</a> 
+<li><a href="HW/HW5/runbdf2.m"><tt>runbdf2.m</tt> (Stiff Example)</a> 
+</ul>
+
+</ul>
+-->
+
+<p>
+<hr width="50%">
+<p>
+
+
+<a name="Exams">
+<h3>Exams</h3>
+
+There will be one midterm exam and one
+cummulative final exam. 
+
+<!--<ul>
+<li>See <a href="Supplements/MTH552MidtermReview.pdf">Midterm Review</a>
+<li>See <a href="Supplements/MTH552FinalReview.pdf">Final Review</a>
+</ul>-->
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Links">
+<h3>Links</h3>
+
+<ul>
+<li>Suggested Reference: <a
+href="http://books.google.com/books?id=AqQ6QMthXkMC&printsec=frontcover">Computer
+Methods for Ordinary Differential Equations and Differential-Algebraic Equations</a>
+<dl><dd>(Pages up to 56 available for preview)</dl>
+<!--<li><dl>Helpful Handouts
+<dd><a href="http://www.math.oregonstate.edu/~bokilv/MTH452-552W07/MTH452-552_Handout1.pdf" >Butcher Arrays</a>
+<dd><a
+href="http://www.math.oregonstate.edu/~bokilv/MTH452-552W07/MTH452-552_Handout3.pdf"
+>Linear Multistep Methods</a>
+</dl>
+-->
+<li>Examples for Instability
+<ul>
+<li><a href="Samples/teststab.m"><tt>teststab.m</tt></a>
+<li><a
+href="HW/HW5/stabh.m"><tt>stabh.m</tt></a>
+</ul>
+<!--<li><a href="http://www.columbia.edu/~ec2659/apma4300/lmmstabs09.pdf">Absolute
+stability of standard methods</a>-->
+<li>Codes for producing absolute stability regions of LMM (includes Adams,
+Nystrom, and BDF)<ul>
+<li><a href="HW/HW5/myplotBL.m"><tt>myplotBL.m</tt></a>
+<li><a href="HW/HW5/mymakeplotBL.m"><tt>mymakeplotBL.m</tt></a>
+</ul>
+<li>Dfield and Pplane: <a href="Supplements/dfield8.html">dfield8</a> and <a href="Supplements/pplane8.html">pplane8</a>
+
+  
+</ul>
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="DAS">
+<h3>Disability Access Services</h3>
+
+Accommodations for students with disabilities are determined and approved by Disability Access Services (DAS). If you, as a student, believe you are eligible for accommodations but have not obtained approval please contact DAS immediately at 541-737-4098 or at http://ds.oregonstate.edu. DAS notifies students and faculty members of approved academic accommodations and coordinates implementation of those accommodations. While not required, students and faculty members are encouraged to discuss details of the implementation of individual accommodations.
+
+<p>
+<hr width="50%">
+<p>
+
+<address>Last updated:
+
+Mon Jan 03 12:38:29 PST 2022
+</address>
+
+</body>
+</html>

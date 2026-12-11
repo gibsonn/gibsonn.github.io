@@ -1,0 +1,66 @@
+<html>
+<title>MTH 654-001 F08</title>
+</head>
+
+<body>
+
+<center>
+<h2>MTH 654 - Sec 001<br>
+Numerical Methods for Inverse Problems</h2>
+
+<h3>HW1 Discussion</h3>
+</center>
+
+<dl>
+
+<dt><i>"What problem are you referring to
+when you say [V] 1.12?"</i>
+
+<dd>From here out [V] means Kurt Vogel's book, [K] means Tim Kelley's book,
+[TB] is Trefethan-Bau, and [D] is Demmel.  I will likely refer to [K]
+often.
+<p>
+
+<dt><i>"For Problem 2 the condition was easy enough to show,
+but I'm not sure what condition I should show for Problem 3.  I've done a
+similar process to Problem 2."</i>
+
+<dd> Rather than repeat the effort from Problem 2, use that result to show
+Problem 3 (i.e., redefine "A" and "d").  
+<p>
+
+You should probably convince
+yourself first that the right hand expression for $T_\alpha$ makes sense,
+although it is not required that you show this.
+<p>
+
+<dt><i>"In Problem 2 should the summation limit on the RHS of the last
+equation be n, rather than m?"</i> 
+
+<dd>d should be in R^m so I think it is correct as written.
+<p>
+
+<dt><i>"On Problem 6 I cannot seem to show that the inequality holds for the
+function max{1,s^2/a}, infact I find the exact opposite."</i>
+
+<dd>I believe the solution to Problem 6 is in the Solutions to Exercises at the
+author's website
+<a
+href="http://www.math.montana.edu/~vogel/Book/">http://www.math.montana.edu/~vogel/Book/</a>.
+<i>To be precise, the answer to 6 for TSVD is in the solutions.  Hints for
+the other filter function can also be found in 6 for Tikhonov.</i>
+<p>
+
+<dt><i>"I'm having trouble getting the 4/27 bound on the
+last problem."</i>
+
+<dd>I expected this bound to be challenging.  Feel free to show the
+inequality with just alpha as the constant.
+<p>
+
+<dt><i>"For 4b did you mean to say min instead of max? It seems like with max the
+result is unbounded." </i>
+
+<dd>Yes! That should be min(1, s^2/alpha) otherwise you are keeping small
+singular values unchanged and amplifying large ones!  Hopefully this clears
+up most of the problems with 4,5, and 6.  

@@ -1,0 +1,1 @@
+$\alpha_L(\theta,|k|) = -\theta -k^2/\theta$

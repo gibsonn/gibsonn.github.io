@@ -1,0 +1,449 @@
+<html>
+<title>MATLAB Tutorial--Envision It! Workshop, March 1997</title>
+<body>
+<h1>
+Matlab Tutorial<br>
+</h1>
+<h3>Originally Written by:</h3>
+<!-- corrected/modified by N.L. Gibson, Mar 2010 -->
+
+<h2>
+<A HREF="http://www.stolaf.edu/people/mckelvey/">Steve McKelvey</A><br>
+<A HREF="http://www.stolaf.edu/stolaf/depts/math/">
+Mathematics</A> and
+<A HREF="http://www.stolaf.edu/stolaf/depts/cs/top.html">
+Computer Science</A><br>
+<A HREF="http://www.stolaf.edu/">Saint Olaf College</A><br>
+</h2>
+<h3>for the Envision It! Workshop, April 12, 1997</h3>
+<p>
+
+
+<h3> Age-Class Population Model</h3>
+<p>
+One of the current social issues receiving a fair amount of publicity
+in the media is the question of the age distribution of the human
+population in the United States.  The usual context for this problem
+is the question of the future solvency of the social security system,
+but there are many other important questions dealing with future
+populations and the age structure of that population.  (The need for
+new elementary, middle and high schools, for example.)
+<p>
+In this section of the tutorial you will build a simple model which
+forecasts an age structured population many years into the future.
+The assumptions are based on the premise that certain demographic
+parameters remain constant over the period of the time being studied.
+As the tutorial progresses, I will develop an example of this type of
+model called the Leslie Matrix model while encouraging you to develop
+a similar model on your own.
+<p>
+The main idea of these models is to split a population into several
+distinct age classes and model how individuals are created and
+subsequently move from one age class to the next.  In the Leslie model
+every member of one age class either dies or moves into the next age
+class at every iteration of the model.  In the model you will be
+constructing individuals will experience one of three possibilities:
+death, stasis (remaining in the same age class) and maturation (moving
+on to the next age class).
+<p>
+Focusing for awhile on the Leslie model, there are two parameters
+associated with each age class.  The percent survival rate for the age
+class represents the proportion of the individuals in an age class
+which survive to move into the next age class during the next
+iteration of the model.  The second parameter is the fecundity
+parameter which represents how many offspring (age class zero) are
+produced, on average, by each member of the age class.  (Some argue
+convincingly that fecundity is most closely related to the number of
+<em>females</em> in the population and thus create Leslie models which
+count only the females in a population.)
+<p>
+To continue our development of the Leslie Model we require an
+introduction of some mathematical notation.  Suppose <em>P(i)</em>
+represents the population of age class <em>i</em>.  If <em>s(i)</em>
+represents the survival rate of age class <em>i</em>, then the
+population in age class <em>i+1</em> in the next iteration can be
+computed using the current population in age class <em>i</em> through
+the formula
+<br>
+<em> next iteration's P(i+1) = s(i)*P(i)</em>.
+<br>
+If we let <em>N</em> be the last age class in our model (all
+individuals in age class <em>N</em> die before the next iteration)
+then the formula above works for values of <em>i</em> from 0 up to
+<em>N-1</em>, inclusive.  This still leaves us without a population
+for the next iteration's youngest age class, age class 0.
+<p>
+The fecundity parameters are used to determine how many newborns are
+created during the next iteration of the model.  If we let
+<em>f(i)</em> be the fecundity (average birth rate) per individual in
+age class i, then the total number of newborns will be:
+<br>
+<em>f(0)*P(0) + f(1)*P(1) + f(2)*P(2) + ... + f(N)*P(N)</em>
+<br>
+<p>
+If <em>P</em> is a <em>column</em> vector of population by age class,
+then it is possible to compute the <em>P</em> vector for the next
+iteration through a simple matrix (non-componentwise) multiplication.
+In particular, if <em>A</em> is the <em>(N+1)</em>x<em>(N+1)</em>
+matrix whose first row is the fecundity rates <em>f(i)</em> and whose
+diagonal below the main diagonal is made up of the survival rates
+<em>s(i)</em>, then the next iteration's population column vector can
+be found by performing the matrix multiplication <em>A*P</em>.
+<p>
+As an example, suppose we have a population of critters who never grow
+past five years old.  Suppose, further, that 80% of the critters
+survive each year to move onto the next age class, with the exception
+of the five year old critters which always die.  If newborns and
+yearlings have no offspring, and if middle aged critters (2, 3 and 4
+year olds) have, on average, 0.35 newborns each year, while the oldest
+critters (5 year olds) have only 0.1 newborns on average, how can we
+use current populations to forecast future populations and the age
+structure of that population?
+<p>
+In this model the parameters are given in the table below:
+<pre>
+Age Class    Survival Rate     Birthrate
+    i            s(i)             f(i)
+
+    0            0.8              0.00
+    1            0.8              0.00
+    2            0.8              0.35
+    3            0.8              0.35
+    4            0.8              0.35
+    5            ---              0.10
+</pre>
+<p>
+To create the matrix <em>A</em> mentioned above for this particular
+set of parameters, the MATLAB command below would do the trick.  (Note
+the elipses at the end of some lines.  This is how we enter a
+MATLAB command which takes more than one line to complete.)
+<pre>
+A = [ 0.00 0.00 0.35 0.35 0.35 0.10; 0.8 0 0 0 0 0; ...
+0 0.8 0 0 0 0; 0 0 0.8 0 0 0; 0 0 0 0.8 0 0; ...
+0 0 0 0 0.8 0]
+</pre>
+which creates the matrix <em>A</em> shown below:
+<pre>
+A     =
+ 
+   0.0000    0.0000    0.3500    0.3500    0.3500    0.1000
+   0.8000    0.0000    0.0000    0.0000    0.0000    0.0000
+   0.0000    0.8000    0.0000    0.0000    0.0000    0.0000
+   0.0000    0.0000    0.8000    0.0000    0.0000    0.0000
+   0.0000    0.0000    0.0000    0.8000    0.0000    0.0000
+   0.0000    0.0000    0.0000    0.0000    0.8000    0.0000
+
+</pre>
+<p>
+To forecast the future age structured population of our colony of
+critters we need only determine the current age structured population,
+represent this population as a column vector <em>P</em> and then move
+forward one year at a time in our model by performing the
+multiplication <em>A*P</em>.
+<p>
+For example, if our initial population consists of sixty critters
+evenly spread throughout the six age classes, our initial <em>P</em>
+vector would be:
+<pre>
+P = [10;10;10;10;10;10]
+</pre>
+Note that the semicolons cause <em>P</em> to be a column vector.  We
+could have achieved the same end by separating the 10's with spaces or
+commas, creating a row vector, and then using the matrix transform
+operator (an apostrophe).
+<p>
+To determine the population distribution next year we multiply
+<em>A</em> and <em>P</em> giving the vector
+<pre>
+  11.5000
+   8.0000
+   8.0000
+   8.0000
+   8.0000
+   8.0000
+</pre>
+If we want the population two years in the future there are a number
+of ways to proceed.  First, we can take the vector above and multiply
+it by <em>A</em> to get the population for the next iteration.
+Proceeding in this fashion we get a series of vectors, each of which
+gives the population for the succeeding iteration.
+<p>
+If we only want populations for specific future years a second way may
+make more sense.  This method is based on noting that for each year
+into the future we go, we arrive at the population by multiplying by
+the matrix <em>A</em>.  Thus, if we want to go ten years into the
+future we get there by multiplying by <em>A</em> ten times.  We can
+simplify this process by using the (noncomponentwise) matrix
+exponentiation operator carat (^).
+<p>
+To move ten years into the future we start with the current population
+(held in the column vector <em>P</em>) and multiply it by <em>A</em>
+ten times.  This could be accomplished with the MATLAB command
+<pre>
+A*A*A*A*A*A*A*A*A*A*P
+</pre>
+There is an easier way however.  Note that in the computation above,
+we multiply the matrix <em>A</em> by itself 10 times.  (This is
+traditional matrix multiplication, not componentwise multiplication.)
+We can use the exponention operator (^) as a way to indicate repeated
+matrix multiplications without writing them all out.  Using matrix
+exponentiation, the MATLAB command given above can be recast as:
+<pre>
+A^10*P
+</pre>
+It is important to note that the carat (^) without a leading dot
+indicates repeated traditional matrix multiplication.  This contrasts
+with the dot-carat (.^) version of the exponentiation operator which
+would work in a componentwise fashion, raising each entry in a matrix
+to the indicated power.
+<p>
+In our example, the command <samp>A^10*P</samp> yields the result:
+<pre>
+   3.0288
+   2.7583
+   2.4885
+   2.3087
+   2.1601
+   1.9545
+</pre>
+a result which leads us to be very concerned about the long term
+viability of this population.
+
+<h4>Tutorial Task G:</h4>
+<ol>
+<li> Why is the following MATLAB statement relevant to the above model?
+What value does it compute for us?
+<pre>
+ones(1,6)*(A^10*P)
+</pre>
+<li>
+What MATLAB expression would give us the total number of individuals,
+regardless of age, in the critter population ten years hence?
+<li>
+How would you quickly create a column vector showing the proportion of
+the total population in each of the age classes?  This kind of
+information is very interesting in contexts such as the future social
+security system.  Statements such as, "there will be only three workers
+for every retiree in the year 2020." come from this kind of analysis.
+<li> Suppose a fertility drug is found which can increase the
+fecundity of two year olds, but leads to early deaths for older
+animals.  In particular, suppose the drug increases the fecundity of
+two year old individuals to 2.3 births per year while the survival rates
+for individuals in age class 3 and 4 decrease from 0.8 to 0.6.  An
+obvious question is whether this will increase the population of
+critters or not.
+<p>
+To investigate this question we must update the entries in the
+<em>A</em> matrix to reflect the hypothetical introduction of the new
+drug.  Only three entries inthe matrix <em>A</em> need be changed, so
+rather than recreate <em>A</em> from scratch we will make the three
+individual changes.
+<p>
+The first change is that the birth rate for two year olds must be
+changed to 2.3.  Since the birth rate for two year olds is found in
+the first row, third column of the matrix <em>A</em>, this change can
+be effected by the MATLAB command:
+<pre>
+A(1,3)=2.3;
+</pre>
+<p>
+Make the remaining two changes in <em>A</em>, changes which reflected
+the lowered survival rates for age classes 3 and 4.
+<p>
+Begin with the same initial population (all 10's) as before.  Does the
+population seem healthier (whatever that means) under the drug regime?
+How does the drug effect the age distribution of the population?
+<li>
+For this exercise we go back to the original Leslie setup,
+ignoring the changes you may have made in the previous exercise.
+<p>
+If fecundity rates remain unchanged, what survival rates are
+needed for our critter population to remain stable?  What proportion
+of a stable population falls into each age class?
+</ol>
+<p>
+
+
+It is fun to see how populations evolve over time.  Toward this end it
+is possible to
+create a three dimensional graph showing the evolution of a Leslie
+population over time by creating a matrix whose columns are
+"snapshots" of the population at various times under study.
+<p>
+Suppose <em>P</em> is the initial population (all 10's in our
+example).  We will use the matrix <em>TimePop</em> to be the matrix whose
+columns will contain the population at given points in time.  Since
+the first population we are interested in is the initial population,
+we will set the first column of <em>TimePop</em> to the initial population
+using the MATLAB command
+<pre>
+TimePop=P;
+</pre>
+We will use a second matrix called <em>PP</em> to hold the most recent
+population computed.  Thus, <em>PP</em> should start off holding the
+initial population
+<pre>
+PP=P;
+</pre>
+The task now facing us is to generate the population vector for the
+next time period, add this column vector to the matrix
+<em>TimePop</em> and then do the same again, moving ahead yet another
+time step.  This can be achieved by executing the following MATLAB
+commands repeatedly:
+<pre>
+PP = A * PP; TimePop = [TimePop PP];
+</pre>
+The first command moves the population vector <em>PP</em> forward one
+time step.  The second command adds a new column to the
+<em>TimePop</em> matrix.  This new column contains the most recently
+computed population.
+<p>
+Using the up-arrow key, repeat the line above 15 to 20 times, creating
+a <em>TimePop</em> matrix with many population snapshots.
+<h4>Tutorial Task H:</h4>
+<ol>
+<p>
+The evolution of the critter population over time can be viewed
+by creating a three dimensional surface plot of the array
+<em>TimePop</em>.  To create this surface plot enter the following
+MATLAB commands and note the plot which is generated.  Pay special
+attention to the creation of labels and the colorbar.
+<pre>
+surf(TimePop)
+view(0,90)
+colormap(jet)
+colorbar
+xlabel('Year')
+ylabel('Age Class')
+</pre>
+</ol>
+<p>
+
+
+The colon (:) notation we discussed earlier is a convenient way to
+create large arrays where the entries are evenly spaced.  A second use
+of the notation is to extract parts of existing matrices.  In
+particular, a single colon is a reference to every row or every column
+in a matrix, depending on its position.
+<p>
+For example, the notation <samp>A(2,:)</samp> refers to every column
+of the second row of the matrix <em>A</em>, or, said another way,
+<samp>A(2,:)</samp> is the entire second row of <em>A</em>.
+<p>
+Similarly, <samp>B(:,5)</samp> refers to the entire fifth column of
+the matrix <em>B</em>.
+<h4>Tutorial Task I:</h4>
+<ol>
+<li>
+Continuing with the Leslie population model discussed above, what
+is the result of this MATLAB command?
+<pre>
+plot(TimePop(3,:))
+</pre>
+<li>
+What MATLAB command would produce a plot of the population during the
+sixth time step?
+<li>
+What MATLAB command would produce a plot showing the populations
+during both the third and sixth time steps?
+</ol>
+<p>
+
+
+Using calculators it is difficult to efficiently deal with Leslie
+models consisting of more than about ten age classes.  Using MATLAB,
+however, it is relatively easy to deal with populations with dozens of
+age classes.  Human populations are generally modeled with 101 age
+classes, allowing for ages between 0 and 100.  It is also much easier
+to move far into the future, spotting long term trends.
+<h2>Modifying the Leslie Model</h2>
+<p>
+In this section we discuss modifications to the Leslie Population
+Model which describe a slightly different situation than that modeled
+by Leslie.  This section introduces no new MATLAB skills and is
+present for those who want to undertake the challenge of creating a
+new model.  I will describe the mathematics of the new model, but will
+leave it entirely up to you to implement the model in MATLAB.  A
+knowledge of traditional matrix multplication, the non-componentwise
+variety, will be helpful.
+<p>
+In the Leslie model only two things can happen to individuals in an
+age class; they can die or they can move onto the next age class.  In
+the model presented here we allow for a third option, remaining alive
+and in the same age class.
+<p>
+Given that it is possible to remain in the same class for several time
+steps, it is probably best to leave off the word <em>age</em> when
+describing these classes.
+<p>
+As far as I know, this version of the Leslie model has no well-known
+name, so we get to name the model for the purposes of this tutorial.
+Feeling singularly uncreative at the moment, I choose to call it
+<em>Model X</em>.
+<p>
+Model X requires three sets of parameters.  Denote the fecundity of
+class <em>i</em> with the symbol <em>f(i)</em>, the proportion of
+class <em>i</em> moving on to the next class at each iteration with
+the symbol <em>s(i)</em> and the proportion of each class which
+survives but remains behind with the symbol <em>r(i)</em>.
+<p>
+Proceeding in a fashion reminiscent of the Leslie model development,
+if we create a model with classes numbered from zero to <em>N</em>,
+and let <em>P(i)</em> denote the number of individuals in class
+<em>i</em>, then we can derive the following equations which give the
+values of the various <em>P(i)</em> for the next time step in terms of
+the <em>P(i)</em> values for the current time step.
+<p>
+Considering, first, the values of <em>P(i)</em> in the next time step
+for classes numbered from one to <em>N</em> we see:
+<br><br>
+<em>Next period's P(i+1) = s(i)*P(i) + r(i+1)*P(i+1)</em>
+<br><br>
+This equation tells us that next year's class <em>i+1</em> is made up
+of those individuals from this year's class <em>i</em> who move up a
+class as well as those individuals from this year's class <em>i+1</em>
+who survive but do not advance in class.  (a.k.a. flunking?)  This
+equation holds for values of <em>i</em> from zero to <em>N-1</em>
+inclusive.
+<p>
+A careful look at this situation reveals that we have not yet
+specified the population of class zero in next year's population.
+Recall that members of class zero are either true newborns or previous
+members of class zero who do not advance for some reason.
+<p>
+The mathematical expression which gives the number of class zero
+residents in next year's population is given by:
+<br><br>
+<em>Next period's P(0)=
+(r(0)+f(0))*P(0) + f(1)*P(1) + f(2)*P(2) + ... + f(N)*P(N)</em>
+<br><br>
+Pay special attention to the first term of this equation.  It does not
+follow the pattern of the other terms.
+<p>
+Model X has a structure similar to the Leslie model.  In fact, if
+<em>P</em> is a column vector whose <em>N+1</em> entries are the
+populations of each class at some point in time, then there is an
+<em>(N+1)x(N+1)</em> matrix <em>A</em> so that the population next
+year can be determined by calculating the traditional matrix product
+<pre>
+A*P
+</pre>
+<h3>Tutorial Task J:</h3>
+<ol>
+<li>
+For a population with six classes, use your imagination to determine
+values for <em>s(i)</em>, <em>r(i)</em> and <em>f(i)</em> for each
+class.  You can use the Leslie model example for inspiration.
+<li>
+Using the values found above, design and create in MATLAB the 6x6
+matrix <em>A</em> which can be used to move from one time period to
+the next in the model.
+<li>
+Perform all the <b>Tutorial Tasks</b> from the section on Leslie
+models using, instead, Model X.
+</ol>
+<br><br>
+<i>http://www.stolaf.edu/people/mckelvey/envision.dir/mar97.tutorial.html</i>
+<br>Last Update:  11 MAR 1997
+</body>
+</html>

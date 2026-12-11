@@ -1,0 +1,216 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML is auto-generated from an M-file.
+To make changes, update the M-file and republish this document.
+      --><title>untitled</title><meta name="generator" content="MATLAB 7.10"><meta name="date" content="2011-04-01"><meta name="m-file" content="untitled"><style type="text/css">
+
+body {
+  background-color: white;
+  margin:10px;
+}
+
+h1 {
+  color: #990000; 
+  font-size: x-large;
+}
+
+h2 {
+  color: #990000;
+  font-size: medium;
+}
+
+/* Make the text shrink to fit narrow windows, but not stretch too far in 
+wide windows. */ 
+p,h1,h2,div.content div {
+  max-width: 600px;
+  /* Hack for IE6 */
+  width: auto !important; width: 600px;
+}
+
+pre.codeinput {
+  background: #EEEEEE;
+  padding: 10px;
+}
+@media print {
+  pre.codeinput {word-wrap:break-word; width:100%;}
+} 
+
+span.keyword {color: #0000FF}
+span.comment {color: #228B22}
+span.string {color: #A020F0}
+span.untermstring {color: #B20000}
+span.syscmd {color: #B28C00}
+
+pre.codeoutput {
+  color: #666666;
+  padding: 10px;
+}
+
+pre.error {
+  color: red;
+}
+
+p.footer {
+  text-align: right;
+  font-size: xx-small;
+  font-weight: lighter;
+  font-style: italic;
+  color: gray;
+}
+
+  </style></head><body><div class="content"><h2>Contents</h2><div><ul><li><a href="Sample.html#1">Problem 1:</a></li><li><a href="Sample.html#3">Problem 2:</a></li><li><a href="Sample.html#5">Problem 3:</a></li><li><a href="Sample.html#7">Problem 4:</a></li></ul></div><h2>Problem 1:<a name="1"></a></h2><p>given:</p><pre class="codeinput">A = [ 34 56 31; -45 6 43 ]
+</pre><pre class="codeoutput">
+A =
+
+    34    56    31
+   -45     6    43
+
+</pre><p>compute:</p><pre class="codeinput">size(A)
+A.^2
+<span class="comment">% demonstrates component-wise squaring</span>
+</pre><pre class="codeoutput">
+ans =
+
+     2     3
+
+
+ans =
+
+        1156        3136         961
+        2025          36        1849
+
+</pre><h2>Problem 2:<a name="3"></a></h2><p>given:</p><pre class="codeinput">abc = 1:10
+def = 5:14
+</pre><pre class="codeoutput">
+abc =
+
+     1     2     3     4     5     6     7     8     9    10
+
+
+def =
+
+     5     6     7     8     9    10    11    12    13    14
+
+</pre><p>compute:</p><pre class="codeinput">ghi = 3*abc + def + 1
+<span class="comment">% demonstrates scalar mult and addition</span>
+</pre><pre class="codeoutput">
+ghi =
+
+     9    13    17    21    25    29    33    37    41    45
+
+</pre><h2>Problem 3:<a name="5"></a></h2><p>given:</p><pre class="codeinput">abc = [1 2 3 4;5 6 7 8]
+def = [4 3 2 1;0 -1 -3 3]
+</pre><pre class="codeoutput">
+abc =
+
+     1     2     3     4
+     5     6     7     8
+
+
+def =
+
+     4     3     2     1
+     0    -1    -3     3
+
+</pre><p>compute:</p><pre class="codeinput"><span class="comment">%abc*def</span>
+abc*def'
+abc'*def
+abc.*def
+<span class="comment">% demonstrates the correct way(s) to multiply matrices</span>
+</pre><pre class="codeoutput">
+ans =
+
+    20     1
+    60    -3
+
+
+ans =
+
+     4    -2   -13    16
+     8     0   -14    20
+    12     2   -15    24
+    16     4   -16    28
+
+
+ans =
+
+     4     6     6     4
+     0    -6   -21    24
+
+</pre><h2>Problem 4:<a name="7"></a></h2><p>given</p><pre class="codeinput">f=<span class="string">'x+cos(x)^2'</span>
+</pre><pre class="codeoutput">
+f =
+
+x+cos(x)^2
+
+</pre><p>compute the integral</p><pre class="codeinput">I=int(f)
+</pre><pre class="codeoutput"> 
+I =
+ 
+x/2 + sin(2*x)/4 + x^2/2
+ 
+</pre><p>compute the integral and display as if typeset:</p><pre class="codeinput">pretty((int(f)))
+<span class="comment">% note that this requires the symbolic toolbox to be installed</span>
+</pre><pre class="codeoutput">
+                  2
+  x   sin(2 x)   x
+  - + -------- + --
+  2      4       2
+</pre><p>plot the integral on [-2 pi 2 pi]</p><pre class="codeinput">ezplot(I,[-2*pi 2*pi])
+</pre><img vspace="5" hspace="5" src="untitled_01.png" alt=""> <p class="footer"><br>
+      Published with MATLAB&reg; 7.10<br></p></div><!--
+##### SOURCE BEGIN #####
+%% Problem 1:
+% given:
+A = [ 34 56 31; -45 6 43 ]
+%%
+% compute:
+size(A)
+A.^2
+% demonstrates component-wise squaring
+
+%% Problem 2:
+% given:
+abc = 1:10
+def = 5:14
+
+%%
+% compute:
+ghi = 3*abc + def + 1
+% demonstrates scalar mult and addition
+
+%% Problem 3:
+% given:
+abc = [1 2 3 4;5 6 7 8]
+def = [4 3 2 1;0 -1 -3 3]
+
+%%
+% compute:
+%abc*def
+abc*def'
+abc'*def
+abc.*def
+% demonstrates the correct way(s) to multiply matrices
+
+%% Problem 4:
+% given 
+f='x+cos(x)^2'
+
+%%
+% compute the integral
+I=int(f)
+
+%%
+% compute the integral and display as if typeset:
+pretty((int(f)))
+% note that this requires the symbolic toolbox to be installed
+
+%%
+% plot the integral on [-2 pi 2 pi]
+ezplot(I,[-2*pi 2*pi])
+##### SOURCE END #####
+--></body></html>

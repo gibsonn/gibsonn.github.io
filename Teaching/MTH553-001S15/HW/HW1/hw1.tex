@@ -1,0 +1,53 @@
+\documentclass[12pt,letterpaper]{article}   
+\usepackage{amsmath,amssymb,verbatim}
+\newcommand{\dspace}{\vskip 24pt}
+\newcommand{\sspace}{\vskip 12pt}
+\newcommand{\hfspace}{\vskip 6pt}
+\setlength{\textwidth}{6.5in}
+\setlength{\oddsidemargin}{0.0in}
+\setlength{\textheight}{9in}
+\setlength{\topmargin}{-0.5in}
+
+\newcommand{\mb}[1]{{\mathbf{#1}}}
+
+\begin{document}
+  
+\pagestyle{empty}
+\raggedright
+
+\vspace*{-36pt}
+\begin{center}
+  {\Huge MTH 453/553 -- Homework 1}
+  \dspace
+\end{center}
+
+
+\begin{enumerate}
+  
+\item (20 points) [Solution to advection system]
+
+Consider the wave equation 
+\[ u_{tt} = c^2 u_{xx}\]
+ written as a first order system of two equations in the form 
+\[ \mb{y}_t+A\mb{y}_x = 0,\] where 
+\[ A = \left[\begin{array}{cc}0 & -c\\ -c & 0\\ \end{array}\right ].\]
+Diagonalize $A$ and decouple the system. Write this decoupled system in
+terms of the
+variable $\mb{w}$. Determine the characteristics and, hence,
+$\mb{w}$. Knowing $\mb{w}$, determine $u(x,t)$ such that it satisfies
+the initial data 
+\[ u(x,0) = \eta(x),\qquad u_t(0,x)= \mu(x).\]
+
+\item (20 points) [Well-posedness of advection-diffusion]
+
+Consider the {\it advection-diffusion} equation
+\[ u_t +a u_x = \nu u_{xx}\]
+with constant coefficients $\nu >0$ and $a$. Show that the Cauchy problem is
+well-posed. What happens as $\nu \rightarrow 0$ (in particular, what
+happens to the bound on the norm of the solution)?
+
+
+  
+\end{enumerate}
+
+\end{document}

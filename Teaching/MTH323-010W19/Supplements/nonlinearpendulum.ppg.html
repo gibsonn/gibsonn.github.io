@@ -1,0 +1,12 @@
+%% PPLANE file %%
+
+H.name = 'nonlinear pendulum';
+H.xvar = '\theta';
+H.yvar = '\omega';
+H.xder = ' \omega';
+H.yder = ' -g/L*sin(\theta) - c/m*\omega+f/m/L';
+H.pname = {'g','L','m','c','f',''};
+H.pval = {'9.8','9.8','1','0','0',''};
+H.fieldtype = 'arrows';
+H.npts = 20;
+H.wind = [-12  12  -6   6];

@@ -1,0 +1,961 @@
+<html>
+<title>MATLAB Tutorial--Envision It! Workshop, March 1997</title>
+<body>
+<h1>
+Matlab Tutorial<br>
+</h1>
+<h3>Written by:</h3>
+<h2>
+<A HREF="http://www.stolaf.edu/people/mckelvey/">Steve McKelvey</A><br>
+<A HREF="http://www.stolaf.edu/stolaf/depts/math/">
+Mathematics</A> and
+<A HREF="http://www.stolaf.edu/stolaf/depts/cs/top.html">
+Computer Science</A><br>
+<A HREF="http://www.stolaf.edu/">Saint Olaf College</A><br>
+</h2>
+<h3>for the Envision It! Workshop, April 12, 1997</h3>
+
+<p>
+This tutorial is designed to reacquaint you with the MATLAB ideas
+initially presented by Tom Huber at the Envision It! workshop held at Arlington
+High School in late January.  My hope is that this material will prove
+to be good preparation for Tom's follow up workshop on April 12th.
+<p>
+Most of the material in this tutorial is derived from the worksheets
+presented at the January workshops.  These documents can be accessed
+directly by visiting
+<A HREF = "http://physics.gac.edu/~huber/">Tom's homepage</a> at
+Gustavus Adolphus College.  Check under the Envision It! item.
+
+<h2>Matrices, Arrays and Vectors</h2>
+
+The name MATLAB is a contraction of the phrase "matrix laboratory."
+While the software has progressed well beyond its original incarnation
+as a tool dedicated to performing matrix computations, the software is
+still based on the notation of arrays and matrices.
+<p>
+A matrix is simply a rectangular list of numbers.  The "size" of a
+matrix is given as two numbers, the first is traditionally the number
+of rows in the matrix while the second is the number of columns in the
+matrix.  Matrices are usually written in tabular form contained
+between two large parentheses or square brackets.
+<p>
+For example, the matrix below is a 2x3 (this size is read "two by
+three") matrix without the enclosing parenteses or brackets.
+<br>
+<pre>
+   34   56   31
+  -45    6   43
+</pre>
+<br>
+The individual entries in the matrix can be references using
+<em>subscripts</em> enclosed in parentheses after the name of the
+matrix.  For example, if the matrix above is named <em>A</em> then
+<em>A(1,2)</em> would refer to the entry in the first row, second
+column, namely 56.
+<p>
+<em>Arrays,</em> sometimes called <em>vectors,</em> are special cases
+of matrices, namely arrays have a single row or a single column of
+numbers.  Arrays with a single row of numbers are called
+<em>row vectors</em> to contrast them with <em>column vectors.</em>
+Only one subscript is needed to reference a particular entry in an
+array.
+
+<h2>MATLAB and Matrices</h2>
+
+<p>
+To create a matrix and assign it a name within the MATLAB program
+simply fire up MATLAB and at the prompt enter the matrix's name, an
+equal sign (=), and an open bracket ([).  Next enter the numbers,
+separated by either commas or blank spaces,  which
+make up the first row of the matrix.  If your matrix has only one row,
+type in the close bracket (]) and hit RETURN.  If you have several
+rows to enter, signify the end of each row with a semicolon before
+proceeding to enter the values for the next row.  (No semicolon is
+necessary after the last row.)  When you have finished entering all
+the entries of the matrix type a close bracket and hit RETURN.  Your
+matrix should appear on the screen.
+<p>
+As an example, consider the 2x3 matrix given above.  To give this
+matrix the name A we would enter the following at the MATLAB prompt:
+<pre>
+A = [ 34 56 31; -45 6 43 ]
+</pre>
+<p>
+MATLAB includes a command which returns the size of an array or
+matrix.  The command is the <samp>size</samp> command.  It returns a
+row vector whose first entry is the number of rows in the argument and
+whose second entry is the number of columns.
+<p>
+As an example the command
+<pre>
+size(A);
+</pre>
+would return the vector <samp>[2 3]</samp> if <samp>A</samp> is the
+matrix defined in the example above.
+<h3> Tutorial Task:</h3><br>
+<ol>
+<li>
+Fire up MATLAB on your computer can create two
+3x5 matrices and name them <samp>tut1</samp> and <samp>tut2</samp>.
+The matrix you call <samp>tut2</samp> should contain no zeros.
+<li>
+Use the <samp>size</samp> command to verify the size of the matrices
+you created above.
+</ol>
+<p>
+<h2> Shortcuts for Matrix Creation</h2>
+<p>
+Many special matrices appear so frequently that the designers of
+MATLAB have created shortcuts for creating them.
+<ol>
+<li>To create a square matrix of all zeros, the MATLAB command `zeros'
+is perfect.  For example, to create a 10x10 matrix of all zeros and
+then to name the matrix <samp>temp</samp> the command
+<br><pre>
+temp = zeros(10)
+</pre>
+will do the trick.
+<p>
+To create a non-square matrix consisting of all zeros it is necessary
+to use a second version of the command.  This version takes two
+arguments, the number of rows and the number of columns in the matrix
+being created.  For example, to create a 3x5 matrix of all zeros, the
+command
+<pre>
+many0 = zeros(3,5)
+</pre>
+could be used.
+<li>The MATLAB command <samp>ones</samp> works in a fashion exactly
+like the <samp>zeros</samp> command.  For example, to create a row
+vector of all ones the command <samp>ones</samp> 
+is what you want.  To create a row vector of 99 ones named
+<samp>lonely</samp> we could enter
+<pre>
+lonely = ones(1,99)
+</pre>
+<li>To create the <em>identity matrix</em>, a square matrix of all
+zeros except the main diagonal is all ones, the MATLAB command
+<samp>eye</samp> (a play on the usual <em>I</em> notation for the
+identity matrix) works nicely.
+<pre>
+ident = eye(5)
+</pre>
+creates the 5x5 identity matrix.
+<li>To create an array (row vector) whose entries are spaced a
+specified distance from each other, consider the following MATLAB
+construct.
+<pre>
+test = 0:4:20
+</pre>
+would create the row vector <samp>[0 4 8 12 16 20]</samp> and names it
+<samp>test</samp>.  The first entry in the vector is given by the
+first entry in the command, the second entry in the command gives the
+interval between entries (a.k.a. the stepsize), 4 in this case.  The last
+entry tells the process when to stop, at 20 in this example.
+<p>If only two numbers are given, e.g. 1:10, MATLAB assumes the
+stepsize is 1.
+</ol>
+<p>
+In some of these examples you may have been overwhelmed with output
+after you entered the command.  One nice MATLAB trick is to suppress
+the printed output by ending any command with a semicolon.
+<h3> Tutorial Task:</h3><br>
+<ol>
+<li>Compare the result of the following two commands.  Explain the
+difference in output.
+<br>
+<pre>
+a1 = zeros(10)
+
+a2 = zeros(10);
+</pre>
+<li> What vector is created by the expression <samp>1:2:10</samp>?
+<li> Create a vector of all even integers between 5 and 25.
+</ol>
+<h2> Arithmetic Operations on Matrices</h2>
+<p>
+MATLAB's power is in its ability to perform matrix arithmetic very
+efficiently.  MATLAB divides its matrix arithmetic into two varieties,
+<em>componentwise</em> operations in which the indicated operation is
+performed on two matrices of exactly the same size and the resulting
+matrix is also of this common size.  The entries in the resulting
+matrix are calculated by performing the operation on entries occupied
+the same position within each matrix.
+<p>
+The second type of matrix arithemetic is the more traditional type of
+matrix multiplication and exponentiation taught in high school and
+college algebra classes.
+<p>
+Aside from operations on pairs of matrices, MATLAB also allows for
+operations on a matrix and a number (also known as a scalar).
+<p>
+In the sections below we cover each of these types of arithmetic operations.
+<h3>Scalar Operations</h3>
+<p>
+There are four scalar operations, addition, subtraction,
+multiplication and division, denoted by the symbols
+<samp>+ - *</samp> and <samp>/</samp> respectively.  In each case the
+indicated operation is performed on each entry in the matrix.
+<p>
+As an example, consider the two MATLAB commands shown below:
+<pre>
+fdj = [ 1 2 3;5 4 3; 6 5 8 ];
+abc = 3*fdj;
+</pre>
+The matrix <samp>abc</samp> contains entries created by multiplying
+the corresponding entries of <samp>fdj</samp>.
+<h4>Tutorial Activity:</h4>
+<ol>
+<li>Create matrices <samp>fdj</samp> and <samp>abc</samp> as indicated
+above and verify that <samp>abc</samp> was created successfully by
+entering the MATLAB command:
+<pre>
+abc
+</pre>
+which should show you the contents of the matrix <samp>abc</samp>.
+<li>Determine the result of the following scalar arithmetic
+operations:
+<pre>
+fdj+3
+fdj-6
+fdj/2.
+</pre>
+in each case the indicated operation should be performed on each entry
+of the matrix <samp>fdj</samp>.
+</ol>
+<p>
+<h3>Matrix Addition and Subtraction</h3>
+<p>
+MATLAB's componentwise matrix addition and subtraction matches the
+traditional form of the same operations.  For two matrices to be added
+or subtracted they must be of the same size.  When two matrices are
+added the resulting matrix is of the same size as the original
+matrices.  The entries are computed by adding or subtracting the
+corresponding entries in the two original matrices.  This addition or
+subtraction is indicated to MATLAB by placing a + or - sign between
+two matrices.  For example, the MATLAB commands:
+<pre>
+abc = [1 2;3 4]
+def = abc - [6 -1; 2 0]
+</pre>
+would print out the square matrix with -5 and 3 in the first row and 1
+and 4 in the second row.  This new matrix would be given the name
+<samp>def</samp>.
+<h4>Tutorial Task</h4>
+<ol>
+<li> Determine and explain the results of these MATLAB commands:
+<pre>
+abc = 1:10;
+def = 5:14;
+ghi = 3*abc + def
+</pre>
+<li> Determine and explain the results of these MATLAB commands:
+<pre>
+abc = [1 2 3 4;5 6 7 8];
+def = [4 3 2 1;0 -1 -3 3];
+abc + def
+</pre>
+</ol>
+<h3>Componentwise Matrix Multiplication and Division</h3>
+This notion of matrix multiplication differs from the traditional matrix
+multiplication taught in advanced algebra classes.  In traditional
+advanced algebra classes the notion of matrix division is not covered.
+In the componentwise matrix multiplication and division
+the two matrices must be of the same size.  If componentwise
+multiplication or division is performed on a pair of matrices, the
+resulting matrix is the same size as the original two matrices.  The
+entries of the new matrix are calculated by performing the indicated
+operation (either multiplication or division) on the entries from the
+two original matrices which occupy the identical position in both.
+<p>
+For example, the three MATLAB commands:
+<pre>
+abc = [1 2 3; 4 5 6];
+def = [1 2 1; -1 3 -2];
+abc.*def
+</pre>
+create a matrix whose first row has entries 1, 4 and 3.  The second
+row has entries -4, 15 and -12.
+<p>
+Note that MATLAB does <em>NOT</em> use the asterisk to denote this
+componentwise multiplication.  The asterisk, by itself, represents the
+more traditional form of matrix multiplication.  To indicate
+componentwise multiplication MATLAB uses the dot-star notation, namely
+a period followed immediately by an asterisk.
+<p>
+The same idea holds for componentwise division.  The MATLAB symbol for
+this is dot-slash (./).
+<h4>Tutorial Task</h4>
+Create three 3x2 matrices named <samp>A, B</samp> and <samp>C</samp>
+and compute <samp>A.*B + C</samp> and <samp>(A+B)./C</samp>.  Try to
+determine the results before asking MATLAB to perform the computation.
+<h3> Componentwise Exponentiation</h3>
+<p>
+MATLAB uses the dot-carat (.^) to signify componentwise
+exponentiation.  The exponent is a scalar and the .^ operation simply
+means to raise each entry in the matrix to the indicated power.  For
+example,
+<pre>
+abc = [1 2;3 4];
+abc.^2
+</pre>
+would print out a 2x2 matrix whose entries were 1, 4, 9 and 16.
+
+<h3> Traditional Matrix Multiplication</h3>
+<p>
+Traditional matrix multiplication is a very useful operation which is
+somewhat tedious to define.  It is beyond the scope of this MATLAB
+tutorial, but I encourage you to discuss the matter with a mathematics
+teacher at your school if you are interested.  For this tutorial we
+will stick to a very useful special case of matrix multiplication,
+namely the multiplication of a row vector by a column vector.
+<p>
+For the product of a row vector by a column vector to be defined, the
+two vectors must contain the same number of entries.  If this is true,
+then the product is a scalar computed by first multiplying the
+corresponding entries in the two vectors and then summing up the
+resulting products.  This idea is almost identical to the idea of a
+<em>dot product</em> or <em>inner product</em> often discussed in
+vector algebra sections.
+<p>
+The symbol MATLAB uses to indicate traditional matrix multiplication
+is the asterisk without a dot.
+<p>
+This rather strange definition of matrix multiplication can be
+extremely useful.  If the product turns out to be zero, this means the
+vectors, considered as arrows on a graph, are perpendicular to each
+other.  If the two vectors being multiplied have the same entries in
+the same order, then the square root of the product is the vector's
+<em>length</em>.  Lastly, multiplying a vector by an appropriately
+sized vectors of all ones is a quick way to add up the entries in the
+original vector.
+<p>
+A common task facing the MATLAB user is to change a column or row vector
+into the other.  This can be accomplished using the MATLAB
+<em>transpose</em> operator, the apostrophe (').  If <samp>A</samp> is
+a row vector, the  notation <samp>A'</samp> signifies a column vector
+whose entries are identical to those of <samp>A</samp>.  A similar
+transformation occurs if you begin with a column vector.
+<h4>Tutorial Tasks</h4>
+<ol>
+<li> Why does the last MATLAB command below fail?
+<pre>
+abc = [1 2 3 4];
+def = [2 5 4 3];
+abc * def
+</pre>
+<li> Why does the last MATLAB command below work?
+<pre>
+abc = [1 2 3 4];
+def = [2 5 4 3];
+abc * def'
+</pre>
+<li> This exercise demonstrates a quick way to total the entries in a
+vector.  Suppose we have an array <samp>A</samp> (row vector) with,
+say, 123 entries in it.  The sum of these entries can be easily
+computed using the MATLAB command:
+<pre>
+A*ones(1,123)'
+</pre>
+which multiplies the vector <samp>A</samp> with the column (after the
+transpose) vector made up of 123 ones.  The result of this product is
+the total of the 123 entries in <samp>A</samp>.
+<p>
+To explore this technique create a row vector with 10 entries, and use
+the idea above to direct MATLAB to compute the sum of the entries.
+<li>
+Use the idea above, along with the short cut method for creating
+vectors whose entries have constant stepwidths, to create a single
+MATLAB command which sums up all the integers from 1 to 100.  (HINT:
+The answer should be 5050.)
+<li>
+What is the sum of all the <em>even</em> integers between 1 and 1001?
+</ol>
+
+<h3> Functions Applied to Arrays and Matrices</h3>
+
+<p>
+MATLAB supports a large suite of functions, including the usual
+trigonometry functions as well as functions designed specifically for
+matrices, such as the matrix inverse function.
+<p>
+Most of the functions we will use are functions which are often applied
+to single numbers when used outside the context of MATLAB.  An example
+would be the sine trigonometric function.  When applied to a matrix in
+MATLAB these functions perform in a componentwise fashion.  As an
+example, consider the matrix
+<pre>
+nums=[0 5*pi/6 pi/2; pi/6 pi 2*pi]
+</pre>
+The command
+<pre>
+sin(nums)
+</pre>
+would return the 2x3 matrix whose first row is 0, 0.5 and 1 while the
+second row is 0.5, 0 and 0.
+<h4>Tutorial Task</h4>
+Using the <Help> window under the Apple Menu identify three more
+MATLAB functions which are usually applied to numbers but can also be
+applied to matrices within MATLAB.
+
+<h3> Two Dimensional Plots</h3>
+<p>
+To create two dimensional graphs of functions or other data, it is
+necessary to create two row vectors which contain the <em>x</em> and
+<em>y</em> coordinates, respectively, of the points to be plotted.
+MATLAB <samp>plot</samp> command connects the points indicated by
+these coordinates with a series of straight lines.
+<p>
+For example, the following three MATLAB commands generate a unit
+square whose lower left hand corner is the origin.
+<pre>
+x = [ 0 1 1 0 0];
+y = [ 0 0 1 1 0];
+plot(x,y)
+</pre>
+While the physical drawing of the square occurs too quickly to watch,
+MATLAB begins at the origin and draws the square in the direction
+indicated by the points, in this case counterclockwise.
+<p>
+More traditional mathematical graphs can be created by first defining
+the range of <em>x</em> values over which you want to graph and then
+creating a vector which contains a good number of value in this
+<em>x</em> range.  For example, to create a graph of the function
+<br>
+<em>y = sin(x)*cos(x)^2</em>
+<br>
+over the range -2*pi to 2*pi, we could enter the following MATLAB commands:
+<pre>
+x = -2*pi:0.1:2*pi;
+y = sin(x).*cos(x).^2;
+plot(x,y)
+</pre>
+Note the componentwise arithmetic here.  This is critical to the
+proper functioning of the <samp>plot</samp> command.
+<p>
+It is possible to place more than one graph on a single plot.  The
+MATLAB commands below plot both the sine and cosine curve on the same
+plot.
+<pre>
+x=-2*pi:0.1:2*pi;
+y=sin(x);
+z=cos(x);
+plot(x,y,x,z);
+</pre>
+<h4>Tutorial Tasks</h4>
+<ol>
+<li>Create a graph of the function <em>y=x/(1+x^2)</em> for values of
+<em>x</em> between -5 and 5.  First divide this interval into ten
+equal slices for graphing, and then do the same exercise dividing the
+interval into 100 equal slices.  What effect do you see on the
+resolution of the plot?
+<li>Create a plot of a baseball diamond in as much detail as you would
+like.  If you want to include a pitcher's mound you might want to take
+a look at the next task.
+<li>What shape does the following set of MATLAB commands generate?
+<pre>
+theta = 0 : 0.05 : 2*pi;
+hold on
+axis('square')
+plot(cos(theta),sin(theta))
+</pre>
+When you are finished using the image, type <samp>hold off</samp>.  To
+see the effect of the <samp>axis('square')</samp> statement, enter the
+MATLAB command <samp>axis('normal')</samp> and redraw the graph.
+<li> As a final example, try entering these MATLAB commands.  This
+graph is usually part of a calculus course dealing with polar
+coordinates.
+<pre>
+theta = 0 : 0.1 : 2*pi;
+r = sin(3*t);
+plot(r .* cos(theta), r .* sin(theta))
+</pre>
+Note the componentwise multiplication used in this problem, indicated
+by the dot-asterisk (.*) notation.
+<p>
+As an optional exercise (I'm a mathematician after all) guess what
+happens if the <em>sin(3*t)</em> term is changed to <em>sin(4*t)</em>.
+Then test your guess by creating the graph.
+</ol>
+<h3> Three Dimensional Graphs</h3>
+<p>
+To create a 3-D graph we need to create three matrices.  The first
+gives the <em>x</em> coordinates, the second gives the <em>y</em>
+coordinates and the third gives the <em>z</em> coordinates.
+<p>
+These matrices can be created in a series of steps.  As an example,
+let's consider the graph of the function
+<br>
+<em>z = (2 sin(3x))/( (x^2+2)(y^2+1) ).</em>
+<br>
+for values of <em>x</em> and <em>y</em> between -3 and 3.
+<p>
+The steps for achieving this are:
+<ol>
+<li> Create a row vector containing the values of <em>x</em> we wish
+to consider (-3 to 3 in this case) and another row vector containing
+the values of <em>y</em> we are considering.
+<li> Create two matrices which contain <em>x</em> and <em>y</em>
+coordinates of interest.  This is usually accomplished with the
+<samp>meshgrid</samp> command.
+<li> Create a matrix of the same size as the two created above which
+contains the <em>z</em> coordinates of the function to be graphed.
+The formula creating this matrix usually involves componentwise
+arithmetic operations.
+</ol>
+<p>
+The following MATLAB commands carry out these three steps for the
+example we are considering.
+<pre>
+x = -3:0.2:3;
+y = -3:0.2:3;
+[X Y] = meshgrid(x,y);
+Z = 2*sin(3*X)./( (X.^2 + 2).*(Y.^2 + 1) );
+surf(X,Y,Z)
+</pre>
+Try these out for yourself and see the results.  Note how the formula
+for <em>Z</em> is related to the mathematics with which we started.
+See if you can explain why each period in the <em>Z</em> formula must
+be there.
+<p>
+If you prefer contour maps to surface maps, try the
+<samp>contour</samp> command:
+<pre>
+contour(X,Y,Z)
+</pre>
+and a graph of the contour lines for the function will eventually
+appear.
+<h4>Tutorial Tasks</h4>
+<ol>
+<li>Using the <samp>help</samp> function of MATLAB, investigate the
+<samp>mesh</samp> command.
+<li>The function <em>z=cos(2*(x+y))</em> produces surface plots of calm,
+peaceful waves.  Graph this function for values of <em>x</em> and
+<em>y</em> between -10 and 10.  Use stepsizes on the order of 0.2 or
+0.3 when creating your <em>x</em> and <em>y</em>vectors.
+</ol>
+
+<h3> Age-Class Population Model</h3>
+<p>
+One of the current social issues receiving a fair amount of publicity
+in the media is the question of the age distribution of the human
+population in the United States.  The usual context for this problem
+is the question of the future solvency of the social security system,
+but there are many other important questions dealing with future
+populations and the age structure of that population.  (The need for
+new elementary, middle and high schools, for example.)
+<p>
+In this section of the tutorial you will build a simple model which
+forecasts an age structured population many years into the future.
+The assumptions are based on the premise that certain demographic
+parameters remain constant over the period of the time being studied.
+As the tutorial progresses, I will develop an example of this type of
+model called the Leslie Matrix model while encouraging you to develop
+a similar model on your own.
+<p>
+The main idea of these models is to split a population into several
+distinct age classes and model how individuals are created and
+subsequently move from one age class to the next.  In the Leslie model
+every member of one age class either dies or moves into the next age
+class at every iteration of the model.  In the model you will be
+constructing individuals will experience one of three possibilities:
+death, stasis (remaining in the same age class) and maturation (moving
+on to the next age class).
+<p>
+Focusing for awhile on the Leslie model, there are two parameters
+associated with each age class.  The percent survival rate for the age
+class represents the proportion of the individuals in an age class
+which survive to move into the next age class during the next
+iteration of the model.  The second parameter is the fecundity
+parameter which represents how many offspring (age class zero) are
+produced, on average, by each member of the age class.  (Some argue
+convincingly that fecundity is most closely related to the number of
+<em>females</em> in the population and thus create Leslie models which
+count only the females in a population.)
+<p>
+To continue our development of the Leslie Model we require an
+introduction of some mathematical notation.  Suppose <em>P(i)</em>
+represents the population of age class <em>i</em>.  If <em>s(i)</em>
+represents the survival rate of age class <em>i</em>, then the
+population in age class <em>i+1</em> in the next iteration can be
+computed using the current population in age class <em>i</em> through
+the formula
+<br>
+<em> next iteration's P(i+1) = s(i)*P(i)</em>.
+<br>
+If we let <em>N</em> be the last age class in our model (all
+individuals in age class <em>N</em> die before the next iteration)
+then the formula above works for values of <em>i</em> from 0 up to
+<em>N-1</em>, inclusive.  This still leaves us without a population
+for the next iteration's youngest age class, age class 0.
+<p>
+The fecundity parameters are used to determine how many newborns are
+created during the next iteration of the model.  If we let
+<em>f(i)</em> be the fecundity (average birth rate) per individual in
+age class i, then the total number of newborns will be:
+<br>
+<em>f(0)*P(0) + f(1)*P(1) + f(2)*P(2) + ... + f(N)*P(N)</em>
+<br>
+<p>
+If <em>P</em> is a <em>column</em> vector of population by age class,
+then it is possible to compute the <em>P</em> vector for the next
+iteration through a simple matrix (non-componentwise) multiplication.
+In particular, if <em>A</em> is the <em>(N+1)</em>x<em>(N+1)</em>
+matrix whose first row is the fecundity rates <em>f(i)</em> and whose
+diagonal below the main diagonal is made up of the survival rates
+<em>s(i)</em>, then the next iteration's population column vector can
+be found by performing the matrix multiplication <em>A*P</em>.
+<p>
+As an example, suppose we have a population of critters who never grow
+past five years old.  Suppose, further, that 80% of the critters
+survive each year to move onto the next age class, with the exception
+of the five year old critters which always die.  If newborns and
+yearlings have no offspring, and if middle aged critters (2, 3 and 4
+year olds) have, on average, 0.35 newborns each year, while the oldest
+critters (5 year olds) have only 0.1 newborns on average, how can we
+use current populations to forecast future populations and the age
+structure of that population?
+<p>
+In this model the parameters are given in the table below:
+<pre>
+Age Class    Survival Rate     Birthrate
+    i            s(i)             f(i)
+
+    0            0.8              0.00
+    1            0.8              0.00
+    2            0.8              0.35
+    3            0.8              0.35
+    4            0.8              0.35
+    5            ---              0.10
+</pre>
+<p>
+To create the matrix <em>A</em> mentioned above for this particular
+set of parameters, the MATLAB command below would do the trick.  (Note
+the elipses at the end of some lines.  This is how we enter a
+MATLAB command which takes more than one line to complete.)
+<pre>
+A = [ 0.00 0.00 0.35 0.35 0.35 0.10; 0.8 0 0 0 0 0; ...
+0 0.8 0 0 0 0; 0 0 0.8 0 0 0; 0 0 0 0.8 0 0; ...
+0 0 0 0 0.8 0]
+</pre>
+which creates the matrix <em>A</em> shown below:
+<pre>
+A     =
+ 
+   0.0000    0.0000    0.3500    0.3500    0.3500    0.1000
+   0.8000    0.0000    0.0000    0.0000    0.0000    0.0000
+   0.0000    0.8000    0.0000    0.0000    0.0000    0.0000
+   0.0000    0.0000    0.8000    0.0000    0.0000    0.0000
+   0.0000    0.0000    0.0000    0.8000    0.0000    0.0000
+   0.0000    0.0000    0.0000    0.0000    0.8000    0.0000
+
+</pre>
+<p>
+To forecast the future age structured population of our colony of
+critters we need only determine the current age structured population,
+represent this population as a column vector <em>P</em> and then move
+forward one year at a time in our model by performing the
+multiplication <em>A*P</em>.
+<p>
+For example, if our initial population consists of sixty critters
+evenly spread throughout the six age classes, our initial <em>P</em>
+vector would be:
+<pre>
+P = [10;10;10;10;10;10]
+</pre>
+Note that the semicolons cause <em>P</em> to be a column vector.  We
+could have achieved the same end by separating the 10's with spaces or
+commas, creating a row vector, and then using the matrix transform
+operator (an apostrophe).
+<p>
+To determine the population distribution next year we multiply
+<em>A</em> and <em>P</em> giving the vector
+<pre>
+  11.5000
+   8.0000
+   8.0000
+   8.0000
+   8.0000
+   8.0000
+</pre>
+If we want the population two years in the future there are a number
+of ways to proceed.  First, we can take the vector above and multiply
+it by <em>A</em> to get the population for the next iteration.
+Proceeding in this fashion we get a series of vectors, each of which
+gives the population for the succeeding iteration.
+<p>
+If we only want populations for specific future years a second way may
+make more sense.  This method is based on noting that for each year
+into the future we go, we arrive at the population by multiplying by
+the matrix <em>A</em>.  Thus, if we want to go ten years into the
+future we get there by multiplying by <em>A</em> ten times.  We can
+simplify this process by using the (noncomponentwise) matrix
+exponentiation operator carat (^).
+<p>
+To move ten years into the future we start with the current population
+(held in the column vector <em>P</em>) and multiply it by <em>A</em>
+ten times.  This could be accomplished with the MATLAB command
+<pre>
+A*A*A*A*A*A*A*A*A*A*P
+</pre>
+There is an easier way however.  Note that in the computation above,
+we multiply the matrix <em>A</em> by itself 10 times.  (This is
+traditional matrix multiplication, not componentwise multiplication.)
+We can use the exponention operator (^) as a way to indicate repeated
+matrix multiplications without writing them all out.  Using matrix
+exponentiation, the MATLAB command given above can be recast as:
+<pre>
+A^10*P
+</pre>
+It is important to note that the carat (^) without a leading dot
+indicates repeated traditional matrix multiplication.  This contrasts
+with the dot-carat (.^) version of the exponentiation operator which
+would work in a componentwise fashion, raising each entry in a matrix
+to the indicated power.
+<p>
+In our example, the command <samp>A^10*P</samp> yields the result:
+<pre>
+   3.0288
+   2.7583
+   2.4885
+   2.3087
+   2.1601
+   1.9545
+</pre>
+a result which leads us to be very concerned about the long term
+viability of this population.
+
+<h4>Tutorial Task</h4>
+<ol>
+<li> Why is the following MATLAB statement relevant to the above model?
+What value does it compute for us?
+<pre>
+ones(1,6)*(a^10*p)
+</pre>
+<li>
+What MATLAB expression would give us the total number of individuals,
+regardless of age, in the critter population ten years hence?
+<li>
+How would you quickly create a column vector showing the proportion of
+the total population in each of the age classes?  This kind of
+information is very interesting in contexts such as the future social
+security system.  Statements such as, "there will be only three workers
+for every retiree in the year 2020." come from this kind of analysis.
+<li> Suppose a fertility drug is found which can increase the
+fecundity of two year olds, but leads to early deaths for older
+animals.  In particular, suppose the drug increases the fecundity of
+two year old individuals to 2.3 births per year while the survival rates
+for individuals in age class 3 and 4 decrease from 0.8 to 0.6.  An
+obvious question is whether this will increase the population of
+critters or not.
+<p>
+To investigate this question we must update the entries in the
+<em>A</em> matrix to reflect the hypothetical introduction of the new
+drug.  Only three entries inthe matrix <em>A</em> need be changed, so
+rather than recreate <em>A</em> from scratch we will make the three
+individual changes.
+<p>
+The first change is that the birth rate for two year olds must be
+changed to 2.3.  Since the birth rate for two year olds is found in
+the first row, third column of the matrix <em>A</em>, this change can
+be effected by the MATLAB command:
+<pre>
+A(1,3)=2.3;
+</pre>
+<p>
+Make the remaining two changes in <em>A</em>, changes which reflected
+the lowered survival rates for age classes 3 and 4.
+<p>
+Begin with the same initial population (all 10's) as before.  Does the
+population seem healthier (whatever that means) under the drug regime?
+How does the drug effect the age distribution of the population?
+<li>
+For this exercise we go back to the original Leslie setup,
+ignoring the changes you may have made in the previous exercise.
+<p>
+If fecundity rates remain unchanged, what survival rates are
+needed for our critter population to remain stable?  What proportion
+of a stable population falls into each age class?
+</ol>
+<p>
+It is fun to see how populations evolve over time.  Toward this end it
+is possible to
+create a three dimensional graph showing the evolution of a Leslie
+population over time by creating a matrix whose columns are
+"snapshots" of the population at various times under study.
+<p>
+Suppose <em>P</em> is the initial population (all 10's in our
+example).  We will use the matrix <em>TimePop</em> to be the matrix whose
+columns will contain the population at given points in time.  Since
+the first population we are interested in is the initial population,
+we will set the first column of <em>TimePop</em> to the initial population
+using the MATLAB command
+<pre>
+TimePop=P;
+</pre>
+We will use a second matrix called <em>PP</em> to hold the most recent
+population computed.  Thus, <em>PP</em> should start off holding the
+initial population
+<pre>
+PP=P;
+</pre>
+The task now facing us is to generate the population vector for the
+next time period, add this column vector to the matrix
+<em>TimePop</em> and then do the same again, moving ahead yet another
+time step.  This can be achieved by executing the following MATLAB
+commands repeatedly:
+<pre>
+PP = A * PP; TimePop = [TimePop PP];
+</pre>
+The first command moves the population vector <em>PP</em> forward one
+time step.  The second command adds a new column to the
+<em>TimePop</em> matrix.  This new column contains the most recently
+computed population.
+<p>
+Using the up-arrow key, repeat the line above 15 to 20 times, creating
+a <em>TimePop</em> matrix with many population snapshots.
+<h4>Tutorial Task</h4>
+<ol>
+<p>
+The evolution of the critter population over time can be viewed
+by creating a three dimensional surface plot of the array
+<em>TimePop</em>.  To create this surface plot enter the following
+MATLAB commands and note the plot which is generated.  Pay special
+attention to the creation of labels and the colorbar.
+<pre>
+surf(TimePop)
+view(0,90)
+colormap(jet)
+colorbar
+xlabel('Year')
+ylabel('Age Class')
+</pre>
+</ol>
+<p>
+The colon (:) notation we discussed earlier is a convenient way to
+create large arrays where the entries are evenly spaced.  A second use
+of the notation is to extract parts of existing matrices.  In
+particular, a single colon is a reference to every row or every column
+in a matrix, depending on its position.
+<p>
+For example, the notation <samp>A(2,:)</samp> refers to every column
+of the second row of the matrix <em>A</em>, or, said another way,
+<samp>A(2,:)</samp> is the entire second row of <em>A</em>.
+<p>
+Similarly, <samp>B(:,5)</samp> refers to the entire fifth column of
+the matrix <em>B</em>.
+<h4>Tutorial Task</h4>
+<ol>
+<li>
+Continuing with the Leslie population model discussed above, what
+is the result of this MATLAB command?
+<pre>
+plot(TimePop(3,:))
+</pre>
+<li>
+What MATLAB command would produce a plot of the population during the
+sixth time step?
+<li>
+What MATLAB command would produce a plot showing the populations
+during both the third and sixth time steps?
+</ol>
+<p>
+Using calculators it is difficult to efficiently deal with Leslie
+models consisting of more than about ten age classes.  Using MATLAB,
+however, it is relatively easy to deal with populations with dozens of
+age classes.  Human populations are generally modeled with 101 age
+classes, allowing for ages between 0 and 100.  It is also much easier
+to move far into the future, spotting long term trends.
+<h2>Modifying the Leslie Model (Optional)</h2>
+<p>
+In this section we discuss modifications to the Leslie Population
+Model which describe a slightly different situation than that modeled
+by Leslie.  This section introduces no new MATLAB skills and is
+present for those who want to undertake the challenge of creating a
+new model.  I will describe the mathematics of the new model, but will
+leave it entirely up to you to implement the model in MATLAB.  A
+knowledge of traditional matrix multplication, the non-componentwise
+variety, will be helpful.
+<p>
+In the Leslie model only two things can happen to individuals in an
+age class; they can die or they can move onto the next age class.  In
+the model presented here we allow for a third option, remaining alive
+and in the same age class.
+<p>
+Given that it is possible to remain in the same class for several time
+steps, it is probably best to leave off the word <em>age</em> when
+describing these classes.
+<p>
+As far as I know, this version of the Leslie model has no well-known
+name, so we get to name the model for the purposes of this tutorial.
+Feeling singularly uncreative at the moment, I choose to call it
+<em>Model X</em>.
+<p>
+Model X requires three sets of parameters.  Denote the fecundity of
+class <em>i</em> with the symbol <em>f(i)</em>, the proportion of
+class <em>i</em> moving on to the next class at each iteration with
+the symbol <em>s(i)</em> and the proportion of each class which
+survives but remains behind with the symbol <em>r(i)</em>.
+<p>
+Proceeding in a fashion reminiscent of the Leslie model development,
+if we create a model with classes numbered from zero to <em>N</em>,
+and let <em>P(i)</em> denote the number of individuals in class
+<em>i</em>, then we can derive the following equations which give the
+values of the various <em>P(i)</em> for the next time step in terms of
+the <em>P(i)</em> values for the current time step.
+<p>
+Considering, first, the values of <em>P(i)</em> in the next time step
+for classes numbered from one to <em>N</em> we see:
+<br><br>
+<em>Next period's P(i+1) = s(i)*P(i) + r(i+1)*P(i+1)</em>
+<br><br>
+This equation tells us that next year's class <em>i+1</em> is made up
+of those individuals from this year's class <em>i</em> who move up a
+class as well as those individuals from this year's class <em>i+1</em>
+who survive but do not advance in class.  (a.k.a. flunking?)  This
+equation holds for values of <em>i</em> from zero to <em>N-1</em>
+inclusive.
+<p>
+A careful look at this situation reveals that we have not yet
+specified the population of class zero in next year's population.
+Recall that members of class zero are either true newborns or previous
+members of class zero who do not advance for some reason.
+<p>
+The mathematical expression which gives the number of class zero
+residents in next year's population is given by:
+<br><br>
+<em>Next period's P(0)=
+(r(0)+f(0))*P(0) + f(1)*P(1) + f(2)*P(2) + ... + f(N)*P(N)</em>
+<br><br>
+Pay special attention to the first term of this equation.  It does not
+follow the pattern of the other terms.
+<p>
+Model X has a structure similar to the Leslie model.  In fact, if
+<em>P</em> is a column vector whose <em>N+1</em> entries are the
+populations of each class at some point in time, then there is an
+<em>(N+1)x(N+1)</em> matrix <em>A</em> so that the population next
+year can be determined by calculating the traditional matrix product
+<pre>
+A*P
+</pre>
+<h3>Tutorial Task</h3>
+<ol>
+<li>
+For a population with six classes, use your imagination to determine
+values for <em>s(i)</em>, <em>r(i)</em> and <em>f(i)</em> for each
+class.  You can use the Leslie model example for inspiration.
+<li>
+Using the values found above, design and create in MATLAB the 6x6
+matrix <em>A</em> which can be used to move from one time period to
+the next in the model.
+<li>
+Perform all the <b>Tutorial Tasks</b> from the section on Leslie
+models using, instead, Model X.
+</ol>
+<br><br>
+<i>http://www.stolaf.edu/people/mckelvey/envision.dir/mar97.tutorial.html</i>
+<br>Last Update:  11 MAR 1997
+<p style="font-size: x-small"><a href="http://sites.science.oregonstate.edu/cwis_policies/personal_disclaimer.html"><em>Disclaimer</em></a></p>
+</body>
+</html>

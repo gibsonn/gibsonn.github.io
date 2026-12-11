@@ -1,0 +1,495 @@
+<html>
+
+<head>
+<title>MTH 351-010 F15</title>
+</head>
+
+<body>
+
+<center>
+<h1>Introduction to Numerical Analysis<br>MTH 351 - Sec 010</h1>
+<p>
+<h3>
+MWF 13:00-13:50<br>GILK 104<br>
+Fall 2015<p>
+<!--<font color="00cc00">Final Exam: W 1800-1950 6/13/07</font>-->
+</h3>
+</center>
+
+
+
+<br>
+<center>
+<table border=0 cellpadding=2>
+<tr><td><h3>Professor: <td><h3>Dr. Nathan Louis Gibson &nbsp;
+<SCRIPT language="javascript"> 
+<!--
+var contact = "(click to email)"
+var email = "gibsonn"
+var emailHost = "math.oregonstate.edu"
+document.write("<a href=" + "mail" + "to:" + email + "&#64;" + emailHost 
++ 
+">" + contact + "</a>") 
+//-->
+</SCRIPT>
+
+<tr><td><h3>Office: <td><h3>Kidd 352
+<tr><td><h3>Office Hours: <td><h3>MWF 14:00-14:50
+<tr><td><h3>Course Website: 
+<td><h3>http://www.math.oregonstate.edu/~gibsonn/Teaching/MTH351-010F15
+<tr><td><h3>Text Book:
+<td><h3>Atkinson and Han, 
+<a href="http://he-cda.wiley.com/WileyCDA/HigherEdTitle/productCd-0471433373.html">
+Elementary Numerical Analysis, Third Edition, Wiley</a>
+</table>
+</center>
+<p>
+
+
+<ul><h3>Contents</h3>
+<li><a href="MTH351-010F15/calendar.shtml.html">Calendar</a>
+<li><a href="MTH351-010F15.html#Description">Course Description</a>
+<li><a href="MTH351-010F15.html#General">General Info</a>
+<li><a href="MTH351-010F15.html#Grades">Grades</a>
+<li><a href="MTH351-010F15.html#Matlab">Matlab</a>
+<li><a href="MTH351-010F15.html#Homework">Homework</a>
+<li><a href="MTH351-010F15.html#Labs">Computer Assignments (Labs)</a>
+<li><a href="MTH351-010F15.html#Links">Links</a>
+<li><a href="MTH351-010F15.html#Exams">Exams</a>
+</ul>
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Description">
+<h3>Course Description</h3>
+Introduction to the computation of approximate solutions to mathematical problems that cannot be solved by hand: analysis of errors; rootfinding for nonlinear equations in one variable; interpolation of functions; numerical integration. All courses used to satisfy MTH prerequisites must be completed with C- or better. PREREQS: MTH 253 [C-] or MTH 306 [C-] and programming experience. <p>
+
+<b> Learning Outcomes:</b> After completing this class, successful students will be able to: 
+<ul>
+<li>Apply well-known numerical methods to solve a variety of problems
+
+<li>Understand advantages and disadvantages of various methods
+	  
+<li>Analyze numerical methods to determine properties of error and convergence
+
+<li>Utilize MATLAB codes to understand the performance of methods
+
+</ul>
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="General">
+<h3>General Info</h3>
+<p>
+
+While it may not be stated explicitly each day, students are expected to 
+<b>read</b> each section to be covered <i>before</i> class.  Questions 
+not addressed during class time should be asked in recitation.  Any
+questions still unanswered may be asked in office hours.  
+<!--Students should
+also take full advantage of the tutoring services provided in the <a
+href="http://www.math.oregonstate.edu/mlc">MLC</a> (Kidder 108). -->
+
+<p>
+  
+Students are responsible for any material missed due to absence, see
+<a href="MTH351-010F15/calendar.shtml.html">Calendar</a>. 
+<p>
+
+Accommodations are collaborative efforts between students,
+faculty and <a href="http://ds.oregonstate.edu">Disability
+Access Services (DAS)</a>. Students with 
+accommodations approved through DAS are responsible for
+contacting the faculty member in charge of the course prior
+to or during the first week of the term to discuss
+accommodations. Students who believe they are eligible for
+accommodations but who have not yet obtained approval through
+DAS should contact DAS immediately at 737-4098.
+<p>
+
+Students are expected to be familiar with
+Oregon State University's 
+<a href="http://studentlife.oregonstate.edu/studentconduct">Statement of
+Expectations for Student Conduct</a>.
+
+<p>
+
+
+As preparation for this class, you should review the
+materials covered in MTH 253.<p>
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Grades">
+<h3>Grades</h3>
+
+Grades for each assignment will be posted to the 
+ <a href="http://my.oregonstate.edu">Blackboard Site</a>.<p>
+
+<h4>Grade Distribution</h4>
+<table>
+<tr><td>Homework <td>25%
+<tr><td>Computer Assignments <td>25%
+<tr><td>Midterm <td>25%
+<tr><td>Final <td>25%
+<tr><td><b>Total</b> <td>100%
+</table>
+<br>
+
+<h4>Grade Scale</h4>
+<table>
+<tr><td>A  <td>93
+<tr><td>A- <td>90
+<tr><td>B+ <td>87
+<tr><td>B  <td>83
+<tr><td>B- <td>80
+<tr><td>C+ <td>77
+<tr><td>C  <td>73
+<tr><td>C- <td>70
+<tr><td>D+ <td>67
+<tr><td>D  <td>63
+<tr><td>D- <td>60
+</table>
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Matlab">
+<h3>Matlab</h3>
+
+A scientific programming language is required for this course.  Matlab is
+preferred due to the integration of computation and visualization, and
+the fact that the text book authors provide support.  Online resources,
+including links to Matlab Tutorials and Matlab programs used in the
+text, are available at the publisher's website <a
+href="http://www.wiley.com/college/atkinson">www.wiley.com/college/atkinson</a>
+(click on Student Companion Site).
+<p>
+
+Oregon State University has subscribed to a Total Academic Headcount (TAH) Site License for MATLAB.  This new licensing includes many, but not all MATLAB toolboxes.  OSU faculty, staff and students can install on up to 4 personally-owned devices or computers.
+
+For more information visit <a href="https://softwarelist.oregonstate.edu/software/matlab">Information Services -- MATLAB</a> or <a href="https://matlab.mathworks.com/">matlab.mathworks.com</a>.<p>
+
+
+The following are online resources for learning Matlab:
+<ul>
+<li><a
+href="http://www.mathworks.com/academia/student_center/tutorials/mltutorial_launchpad.html">Tutorial
+from Mathworks</a>
+<li>
+<a href="http://www.math.oregonstate.edu/~higdon/notes/matlab496.pdf"
+TARGET = "_top"> 
+Dr. Higdon's notes on Computational Mathematics </a><br>
+
+
+<li> 
+<!--<a href="http://www.math.mtu.edu/~msgocken/intro/intro.html" TARGET =
+"_top"> 
+Mark S. Gockenbach: A Practical Introduction to MATLAB at MTU</a><br>-->
+
+<li> <a href="http://web.mit.edu/18.06/www/Course-Info/Tcodes.html" TARGET
+= "_top">  MATLAB Teaching Codes at MIT </a><br>
+<!--<li> <a href="http://people.oregonstate.edu/~peterseb/mth355/docs/355f2001_matlab_intro_1.html">Inroduction to Matlab by Bent E. Petersen</a>-->
+<li> <a href="Tutorials/matlabref.pdf">Matlab Reference Card</a>
+<li> <a href="Tutorials/MatlabTutorial.mlx.html">Matlab Tutorial</a>
+<li> <a href="Tutorials/matlablec.pdf">Matlab Introduction</a>
+<li> <a href="Tutorials/matlabdiary.txt">Sample Matlab diary</a>
+<li> <a href="Tutorials/Sample.m">Sample Publishable Script</a>
+<li> <a href="Tutorials/Sample.pdf">Sample Published Script</a>
+
+<!--<p>*NEW* MATLAB Tutor in the MLC Computer lab.  <a href="/mlc_softwaretutor">Click here for more information.</a> -->
+</ul>
+
+
+
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Homework">
+<h3>Homework</h3>
+
+Homework is required for this course.  Assignments will consist (mostly) of
+problems from the text.  Exam problems 
+will (mostly) be similar to homework problems.  There will be 
+(approximately) 5 homework assignments. <i>Only problems marked with * need to
+be turned in for a grade.</i><p>
+
+Students may work together, but must turn in individual copies.  (If
+typed, the wording must differ!) 
+
+<p>
+
+
+<b>HW1</b> -- Not Due
+<p>
+<ul>
+<li>Sec 1.1:  4, 5, 6, 10
+<li>Sec 1.2:  4, 14, 21
+<li>Sec 1.3:  5, 6, 11
+</ul>
+<p>
+
+<b>HW2</b> -- Due Oct 9
+<ul>
+<!--<li>Sec 2.1:  1acd, 3, 4*, 7-->
+<li>Sec 2.2:  1acd, 5e*, 6b, 11
+<li>Sec 2.3:  4, 6, 11*
+<li>Sec 2.4:  4*
+</ul>
+<p>
+
+<b>HW3</b> -- Due Oct 30
+<p>
+<ul>
+<li>Sec 3.1:  10*, 15ab
+<li>Sec 3.2:  3, 9*, 13
+<li>Sec 3.3:  8*
+<li>Sec 3.4:  7, 8, 9*, 13, 14, 16, 17, 18
+<li>Sec 3.5:  3, 7*, 8
+</ul>
+<p>
+
+
+<b>HW4</b> -- Due Nov 4
+<p>
+<ul>
+<li>Sec 4.1:  8a*b, 11a*b, 12a*b, 14, 22, 28, 32
+<li>Sec 4.2:  14, 18*
+<li>Sec 4.3:  1, 10*, 11
+<li>Sec 4.5:  2, 3, 7*, 9
+<li>Sec 4.6:  2, 4*, 11
+<li>Sec 4.7:  6
+</ul>
+<p>
+
+
+<b>HW5</b> -- Due Nov 25
+<p>
+<ul>
+<li>Sec 5.1:  8, (11abc)* Note Hint!, 15
+<li>Sec 5.2:  1, (5cd)*, (6cd), 10, 13, 14a, Read 22
+<li>Sec 5.3:  6, 8, 11a*, 11b (setup system but do not solve)
+<li><del>Sec 5.4:  4, 5, 6, 8* (what is error?) </del>
+</ul>
+<p>
+
+
+<b>HW6</b> -- Due Dec 2
+<p>
+<ul>
+<li>Sec 6.3:  4*, 7
+<li>Sec 6.4:  1*, 4, 6a, 11*, 12, <a href="MTH351-010F15/HW/hw6lu.pdf">hw6lu</a>* <br>
+<li>Sec 6.5:  3, 4, 5 assume <b>0&lt; c &lt; 1</b>, 6<br>
+<li>Sec 6.6:  5b, Read 9, 11<br>
+
+</ul>
+
+<p>
+
+<i>Only problems marked with * need to be turned in for a grade.</i> 
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Labs">
+<h3>Computer Assignments (Labs)</h3>
+
+Computer, or programming, assignments are required for this course. 
+Assignments will be posted on the course website and announced in class. 
+There will be approximately <b>5</b> programming assignments.
+Students should complete assignments individually.  Any questions should
+be directed to the professor.  
+<p>
+
+Upload a Published pdf file of
+your script, including plots produced and answers to all questions, to
+the appropriate Assignment in Blackboard.  It is helpful to also
+include a zip file of all scripts used.
+
+<!--
+A printout of all output must be 
+turned in along with detailed explanations of solutions, answers to all
+questions asked, and supporting 
+plots.  Please upload all scripts (.m files) to the Digital Dropbox
+on the <a href="http://my.oregonstate.edu">Blackboard Site</a> in a single
+zip/tar/etc file.  Your code should be written in such a way that  your
+results should be reproducable simply by executing a script file, such
+as <tt>lab1prob1.m</tt>.
+-->
+<p>
+
+<ul>
+<li>Lab 1 (Due Oct 2): Explore Matlab and Publishing by performing
+some of the tutorial tasks in <a
+href="http://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlab_tutorial.htm">Matlab Tutorial</a> and saving
+the results as a PDF file.<br>
+It may be useful to see video on Publishing at <a
+href="http://www.mathworks.com/academia/student_center/tutorials/mltutorial_launchpad.html">Tutorial
+from Mathworks</a>, or the following samples:
+<ul><li><a href="Tutorials/Sample.m">Sample.m</a>
+<li><a href="Tutorials/Sample.pdf">Sample.pdf</a>
+</ul> 
+Note that any changes to a plot using the figure menus (title, axes
+labels, etc.) can 
+also be performed with commands.  To see what these commands would be,
+make changes to your plot, then click File: Generate M-file.
+<p>
+
+<li>The remaining labs will be posted under Assignments
+  in <a href="http://my.oregonstate.edu">Blackboard</a>.
+
+<!-- warning, these may change:
+<li><a href="Labs/Lab1/lab1.pdf">Lab1</a> -- Due Jan 21<br>
+<b>See <a href="Labs/Lab1/samp_prob1.m">sample script</a></b> to help with
+Problem 1.  Try to understand what this is doing.<br>
+<b>See <a href="Labs/Lab1/samp_prob2.m">sample script</a></b> to help with
+Problem 2.  Try to understand what this is doing.
+<p>
+<li><a href="Labs/Lab2/lab2.pdf">Lab2</a> -- Due Feb 6<br>
+<b>See <a href="Labs/Lab2/lab2_sample.zip">sample codes</a></b>. Try to
+understand what these are doing. (Tab alignment may be off in
+Windows.)<br>
+<b>See also <a href="Labs/Lab2/faq2.txt">FAQ</a></b> (from previous terms).
+<p>
+<li><a href="Labs/Lab3/lab3.pdf">Lab3</a> -- Due Feb 16
+<p>
+<li><a href="Labs/Lab4/lab4.pdf">Lab4</a> -- Due Mar 2<br>
+<b>Use the codes from the <a
+href="http://www3.interscience.wiley.com:8100/legacy/college/atkinson/0471433373/matlab/ch05.zip">publisher's
+website</a></b>.<br> Include these in the files you upload, as
+you will have to make minor modifications (e.g., case 4 in <tt>f_value</tt>) .
+<br>
+You may also need the following file: <a
+href="Supplements/gausstable.m">gausstable.m</a> which uses the
+authors' <tt>gaussint.m</tt> to create a table similar to what the
+other codes produce.
+<p> 
+<li><a href="Labs/Lab5/lab5.pdf">Lab5</a> -- Due Mar 13<br>
+<b>Use the codes from <a href="Labs/Lab5/lab5.zip">here</a></b>.
+You do not have to include these in the files you upload unless you make
+major changes.<br>
+<ul><li><b>If <tt>lsq.m</tt> gives you
+an error such as <i>maple command not found</i>, please use
+<tt>lsqv2.m</tt> instead.</b>
+</ul>
+-->
+</ul>
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Links"> 
+<h3>Links</h3>
+
+<a href="http://math.oregonstate.edu/home/programs/undergrad/CalculusQuestStudyGuides/SandS/PowerSeries/taylor.html">Taylor Series</a>
+<p>
+<a href="MTH351-010F15/Supplements/Handout_noise.html"> Example of Noise in Function Evaluation</a>
+<p>
+See image of weather.com <a href="MTH351-010F15/Supplements/WeatherGibbs.jpg">interpolation of temperature data</a>.
+
+<p>
+See interesting <a href="MTH351-010F15/Supplements/King.pdf">paper on fixing
+Secant method</a> 
+<p>
+
+
+<p>
+See
+interesting <a href="http://www.ams.org/notices/201106/rtx110600782p.pdf">paper
+    on naming of Gaussian Elimination</a>
+
+
+
+<dl><dt>Matlab demonstrations
+<dd><a href="MTH351-010F15/Supplements/testloop.m">testloop.m</a> -- Section 2.1.3
+
+<dd><a href="MTH351-010F15/Supplements/compare/compare.m">compare.m</a> -- Compares
+      Bisection, Secant, and Newton methods (requires <a
+      href="http://sites.science.oregonstate.edu/~gibsonn/Teaching/MTH351-010F15/Labs/Lab3/lab3_sample.zip">sample codes</a>). 
+<dd><a href="MTH351-010F15/Supplements/cobweb.m">cobweb.m</a> -- Graphical display of
+      fixed point iterations
+<dd><a href="MTH351-010F15/Supplements/Integrate_GUI.m">Integrate_GUI.m</a> -- Publisher's 
+GUI for numerical integration (requires <a
+href="MTH351-010F15/Supplements/Integrate_GUI.fig.html">Integrate_GUI.fig</a>) 
+
+</dl>
+
+
+<dl><dt>Maple demonstrations
+<dd><a href="MTH351-010F15/Supplements/trapsimp.mw">trapsimp.mw</a> -- Compares
+      Mid-point, Trapezoid and Simpson's rules (requires Maple 10) 
+</dl>
+<p>
+
+<dl><dt>Introductory Materials from Chapter 1:
+<dd><a href="MTH351-010F15/Supplements/sec1_1.pdf">Sec 1.1</a>
+<dd><a href="MTH351-010F15/Supplements/sec1_2.pdf">Sec 1.2</a>
+<dd><a href="MTH351-010F15/Supplements/sec1_3.pdf">Sec 1.3</a>
+<p>
+
+<dd><a href="MTH351-010F15/Supplements/appendixe.pdf">Binary Numbers</a>
+<p>
+
+<dd><a href="MTH351-010F15/Supplements/modeling.pdf">Math Modeling</a>
+<p>
+
+<dd><a href="http://my.oregonstate.edu">Blackboard Site</a>
+</dl>
+
+<dl><dt>Alternative Texts
+<dd><a href="http://www.siam.org/books/cs07/">A First Course in
+    Numerical Methods</a>
+<dd><a href="http://www.mathworks.com/moler/index_ncm.html">Numerical
+    Computing with MATLAB</a> 
+</dl>
+
+<p>
+<hr width="50%">
+<p>
+
+
+<a name="Exams">
+<h3>Exams</h3>
+
+There will be one midterm and one final exam (not cummulative, thus
+essentially Exam 2).  There will be no curve, but partial credit will be
+given for significant progress toward a solution.  No books, notes, or
+calculators are allowed.  Expressions which are not easily computed may be
+left unsimplified.  Exam problems will either be similar to suggested
+problems from the book or will test concepts from the lecture and/or
+computing assignments. 
+
+
+<!--
+<p>
+<a href="Supplements/sample1.pdf">Sample Midterm Problems</a><br>
+
+<p>
+<a href="Supplements/sample2.pdf">Sample Final</a>
+-->
+
+<p>
+<hr width="50%">
+<p>
+
+<address>Last updated:
+
+Sun Nov 22 11:09:11 PST 2015
+</address>
+
+</body>
+</html>
+

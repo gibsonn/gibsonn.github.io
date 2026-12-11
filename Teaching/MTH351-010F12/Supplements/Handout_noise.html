@@ -1,0 +1,47 @@
+<h2><b> Example of Noise in Function Evaluation</b></h2>
+ 
+ Execute the m-file <a href="noise.m"> noise.m </a> in MATLAB. <br>This script  
+ looks at a small segment of the curve f(x) = (x-1)^3 in the
+ interval 0.99998<= x <=1.00002 for 100 evenly spaced points<br><p>
+
+ We do this for the function f(x) written in two different ways<br>
+
+<ul>
+<li> First as f(x) = (x-1)^3.<br>
+ The graph of the computed values of the function appears
+ as a smooth continuous curve<p>
+<center>
+<td width="20%" border=0>
+<a href="noise1.jpg"><img src="noise1.jpg" height = "60%" border = 0></a><br>
+</center>
+
+
+<li> Next we plot f(x)= x^3-3x^2-3x-1 <p>
+<center>
+<td width="20%" border=0>
+<a href="noise2.jpg"><img src="noise2.jpg" height = "60%" border = 0></a><br>
+</center>
+
+ Note that the graph of f(x) does not appear to be taken
+ from a continuous curve, but rather is a narrow "fuzzy
+ band" of seemingly random values. <p>
+
+ This is true of all parts of the computed curve of f(x), but it
+ becomes evident only when you look at the curve very closely <p>
+
+ The arithmetic in MATLAB uses IEEE double precision numbers and
+ standard rounding and this results in noise in function evaluation
+<p>
+
+<li> Functions f(x) on a computer should be thought of as fuzzy band
+ of random values, with the vertical thickness of the band quite
+ small in most cases<p>
+<center>
+<td width="20%" border=0>
+<a href="noise3.jpg"><img src="noise3.jpg" height = "60%" border = 0></a><br>
+</center>
+
+Note: There is a large "interval of uncertainty" around the
+true multiple root. This can cause problems for root
+finding methods
+</ul>

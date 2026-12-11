@@ -1,0 +1,289 @@
+<html>
+
+<head>
+<title>MTH 453/553-001 S21</title>
+</head>
+
+<body>
+
+<center>
+<h1>Numerical solution of partial differential equations<br>
+MTH 453/553</h1>
+<p>
+
+<h3>
+MWF 10:00-10:50AM<br>Zoom<br>
+Spring 2021<p>
+
+<!--Final Exam: T 1800-1950 3/16/10 in Room STAG 310-->
+</h3>
+</center>
+
+
+
+<center>
+<table border=0 cellpadding=0 width="70%">
+<tr><td><h3>Professor: <td><h3><a href="../../index.html">Dr. Nathan Louis Gibson</a> &nbsp;
+<SCRIPT language="javascript"> 
+<!--
+var contact = "(click to email)"
+var email = "gibsonn"
+var emailHost = "oregonstate.edu"
+document.write("<a href=" + "mail" + "to:" + email + "&#64;" + emailHost 
++ 
+">" + contact + "</a>") 
+//-->
+</SCRIPT>
+
+<tr><td><h3>Office:</h3> <td><h3>Zoom</h3>
+<tr><td><h3>Office Hours:</h3> <td><h3>TBD</h3>
+<tr><td><h3>Course Website:&nbsp;&nbsp;</h3>
+<td><h3>https://sites.science.oregonstate.edu/~gibsonn/Teaching/MTH453-001S21</h3>
+<tr><td><h3>Text Book:</h3>
+<td><h3>
+Randy LeVeque,  <a href =
+"https://faculty.washington.edu/rjl/fdmbook/" TARGET =
+"_TOP"><i>Finite Difference Methods for Ordinary and Partial
+	Differential Equations</i>, SIAM</a> (SIAM Member price: $52.15)
+<br>So be sure to sign up for your <a
+href="http://www.siam.org/students/chapters/free_mem.php">free
+  membership</a> through our student chapter! </h3>
+<tr><td>&nbsp;<td>  
+To formally become a member of the chapter, do the following 
+<ol>
+<li> Find an organization page: 
+    https://clubs.oregonstate.edu/findclubs
+
+<li> Search: 'Society of Industrial and Applied Mathematics'
+
+<li>Click + Join Now. (Need OSU log-in)
+</ol></h3>
+
+</table>
+</center>
+<p>
+
+
+
+
+<ul><h3>Contents</h3>
+<li><a href="outline.shtml.html">Outline</a>
+<li><a href="index.shtml.html#Description">Course Description</a>
+<li><a href="index.shtml.html#Matlab">Matlab</a>
+<li><a href="index.shtml.html#Grades">Grades</a>
+<li><a href="index.shtml.html#Homework">Homework</a>
+<!--<li><a href="#Labs">Labs</a>-->
+<li><a href="index.shtml.html#Exams">Exams</a>
+<li><a href="index.shtml.html#Links">Links</a>
+</ul>
+<p>
+<hr width="50%">
+<p>
+
+<a name="Description">
+<h3>Course Description</h3>
+
+<b>Catalog Description:</b> Numerical solution of boundary value problems and initial-boundary value problems using finite difference and finite element methods. Analysis of stability, accuracy, and implementation of methods. 
+<b>Credits:</b> 3
+<p> 
+
+This course will explore numerical methods based on finite difference discretizations for solving partial differential equations (PDEs), including time dependent. Partial differential equations are used to describe a large variety of physical phenomenon, from fluid flow to electromagnetic fields. They also arise in many diverse applications as ecology, mechanical systems, earth sciences and mathematical finance. 
+<p>
+
+A derivation of methods appropriate for particular classes of PDEs will be presented. We will focus on analysis of stability, accuracy, convergence, and implementation of these methods.  Students will get computational experience in applying the algorithms studied using the MATLAB problem-solving environment.  We will also discuss techniques particularly efficient in solving linear systems arising from implicit discretizations of PDEs, and contrast finite difference and finite element methods, as time permits.
+<p>
+
+<b> Prerequisites</b>: Familiarity with basic properties of differential equations (MTH 256) and matrices (MTH 341 or 306), and some programming experience (preferably with MATLAB) is required.  Familiarity with PDEs is a plus; however we will develop the basics as necessary. Those who have taken the equivalent of MTH452/552  would be well-prepared.  Students who are not sure about prerequisites are encouraged to talk to me. <p>
+<b>Measurable Student Learning Outcomes:</b> A successful student in MTH 453 will be able to:
+<ul>
+<li>Apply basic finite difference schemes for PDEs
+<li>Identify the appropriate method for a PDE in a given application
+<li>Assess stability and accuracy of schemes
+<li>Describe and comprehend important concepts such as Consistency, Stability and Convergence
+</ul>
+
+A successful student in MTH 553 will additionally be able to:
+<ul>
+<li>Analyze stability and accuracy properties of families of schemes
+<li>Evaluate trade-offs of accuracy and efficiency of methods
+</ul>
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Matlab">
+<h3>Matlab</h3>
+
+
+The programming language for this course is MATLAB. 
+Oregon State University has subscribed to a Total Academic Headcount (TAH) Site License for MATLAB.  This new licensing includes many, but not all MATLAB toolboxes.  OSU faculty, staff and students can install on up to 4 personally-owned devices or computers.
+
+For more information visit <a href="https://softwarelist.oregonstate.edu/software/matlab">Information Services -- MATLAB</a> or <a href="https://matlab.mathworks.com/">matlab.mathworks.com</a>.<p>
+
+
+The following are online resources for learning Matlab:
+<ul>
+<li><a
+href="http://www.mathworks.com/academia/student_center/tutorials/mltutorial_launchpad.html">Tutorial
+from Mathworks</a>
+<li>
+<a href="http://www.math.oregonstate.edu/~higdon/notes/matlab496.pdf"
+TARGET = "_top"> 
+Dr. Higdon's notes on Computational Mathematics </a><br>
+
+
+<li> 
+<!--<a href="http://www.math.mtu.edu/~msgocken/intro/intro.html" TARGET =
+"_top"> 
+Mark S. Gockenbach: A Practical Introduction to MATLAB at MTU</a><br>-->
+
+<li> <a href="http://web.mit.edu/18.06/www/Course-Info/Tcodes.html" TARGET
+= "_top">  MATLAB Teaching Codes at MIT </a><br>
+<!--<li> <a href="http://people.oregonstate.edu/~peterseb/mth355/docs/355f2001_matlab_intro_1.html">Inroduction to Matlab by Bent E. Petersen</a>-->
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlabref.pdf">Matlab Reference Card</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/MatlabTutorial.mlx">Matlab Tutorial</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlablec.pdf">Matlab Introduction</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/matlabdiary.txt">Sample Matlab diary</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/Sample.m">Sample Publishable Script</a>
+<li> <a href="https://sites.science.oregonstate.edu/~gibsonn/Teaching/Tutorials/Sample.pdf">Sample Published Script</a>
+
+<!--<p>*NEW* MATLAB Tutor in the MLC Computer lab.  <a href="/mlc_softwaretutor">Click here for more information.</a> -->
+</ul>
+
+
+
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Grades">
+<h3>Grades</h3>
+
+<h4>Grade Distribution</h4>
+<table>
+<tr><td>Homework <td>40%
+<!--<tr><td>Labs <td>20%-->
+<tr><td>Midterm <td>30%*
+<tr><td>Final <td>30%
+<tr><td><b>Total</b> <td>100%
+</table>
+<p>
+*Note: Final exam grade will replace midterm grade if higher.
+<br>
+
+<h4>Grade Scale</h4>
+<table>
+<tr><td>A  <td>93
+<tr><td>A- <td>90
+<tr><td>B+ <td>87
+<tr><td>B  <td>83
+<tr><td>B- <td>80
+<tr><td>C+ <td>77
+<tr><td>C  <td>73
+<tr><td>C- <td>70
+<tr><td>D+ <td>67
+<tr><td>D  <td>63
+<tr><td>D- <td>60
+</table>
+
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Homework">
+<h3>Homework</h3>
+
+Homework is required for this course.  Assignments will be mostly self-contained, but possibly referencing problems from the text book.
+Some problems will require programming and/or computational experimentation.
+This is not a programming course, thus many algorithms will be coded for you.  However, you will need to know how to fix, modify and use MATLAB
+codes.  <p>
+
+Assignments will be posted on <a href="https://canvas.oregonstate.edu/">Canvas</a>.<p>
+
+
+Assignments should be completed individually.  You may confer with fellow
+students in general terms, but must write code and solutions on your own.
+<p>
+
+<!--If your homework is late you will receive up
+to half credit for the first two days after the due date. Homework
+submitted three days or later after the due date will not receive any
+credit.
+<p>-->
+
+<!--<b>553:</b> denotes a problem that is required only for students enrolled
+in MTH 553, but can serve as 
+extra credit for MTH 453 students.<br>
+<b>453:</b> denotes a problem that is optional for MTH 553 students.
+<p>
+
+There will be approximately four assignments to be posted here and on Blackboard.
+<ul>
+<li><a alt="theory" href="HW/HW1/hw1.pdf">HW 1</a> -- Due Fri Apr 17 
+    (<a href="HW/HW1/hw1.tex">tex file</a>)<br> 
+
+<ul><li><a href="HW/HW1/hw1_solutions.pdf">Solutions</a></ul>
+<li><a alt="computing" href="HW/HW2/hw2.pdf">HW 2</a> -- Due Mon May 4
+    (<a href="HW/HW2/hw2.tex">tex file</a>)<br> 
+MATLAB codes:<ul>
+<li><a href="HW/HW2/HW2codes.zip">HW2codes.zip</a>
+</ul>
+<ul><li><a href="HW/HW2/key.zip">Solutions</a></ul>
+<li><a alt="x" href="HW/HW3/hw3.pdf">HW 3</a> -- Due May 22
+    (<a href="HW/HW3/hw3.tex">tex file</a>)<br> 
+<ul>MATLAB codes:
+<li><a href="HW/HW3/HW3codes.zip">HW3codes.zip</a>
+</ul>
+<ul>Solutions<li><a href="HW/HW3/hw3_solutions.pdf">hw3_solutions.pdf</a>
+<li><a href="HW/HW3/HW3codes_solutions.zip">HW3codes_solutions.zip</a>
+</ul>
+<li><a alt="x" href="HW/HW4/hw4.pdf">HW 4</a> -- Due Jun 3
+    (<a href="HW/HW4/hw4.tex">tex file</a>)<br> 
+<ul>MATLAB codes:
+<li><a href="HW/HW4/HW4codes.zip">HW4codes.zip</a>
+</ul>
+See <a href="Supplements/advection.m">advection.m</a>
+<ul>Solutions<li><a href="HW/HW4/hw4_solutions.pdf">hw4_solutions.pdf</a>
+<li><a href="HW/HW4/HW4codes_solutions.zip">HW4codes_solutions.zip</a>
+</ul>
+
+</ul>-->
+
+
+<p>
+<hr width="50%">
+<p>
+
+
+<a name="Exams">
+<h3>Exams</h3>
+
+There will be one midterm exam <!--on Monday May 4,-->
+ and one cummulative final exam<!-- Monday Jun 8 at 2PM-->. 
+
+<p>
+<hr width="50%">
+<p>
+
+<a name="Links">
+<h3>Links</h3>
+
+<ul>
+<li><a href="http://math.oregonstate.edu/~gibsonn/553Talk.pdf">CEM</a>
+</ul>
+
+<p>
+<hr width="50%">
+<p>
+
+<address>Last updated:
+
+Fri Mar 26 10:41:26 PDT 2021
+</address>
+
+</body>
+</html>
